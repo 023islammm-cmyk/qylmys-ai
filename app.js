@@ -625,19 +625,19 @@ topics.forEach(([k,t,label,s],i)=>{btn($('#choices'),t,()=>pick(i),k);if(i<(body
 const endpoint='https://islammm--qylmys-kz-public.us-east.modal.run',modalBox=$('#modal'),content=$('#content');
 function put(el,tag,text,cls){let child=document.createElement(tag);child.textContent=text;if(cls)child.className=cls;el.append(child);return child}
 function dialog(t){content.replaceChildren();$('#dtitle').textContent=t;if(!modalBox.open)modalBox.showModal();modalBox.scrollTop=0}
-function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;controller=null;historyList=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
+function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;lastStory='';content.replaceChildren();controller=null;historyList=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
 function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Тіркемелеріңіз, сұрағыңыз бен алдыңғы екі сұрақ-жауаптың қысқа үзінділері Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Құжат жобасын өңдегенде өрістегі мазмұн автоматты түрде жіберілмейді.');put(content,'h3','Жауапты тексеріңіз');put(content,'p','Қорда 2026 жылғы 17 желтоқсандағы 43 құжат бар. Оқиға күніне сай редакцияны «Әділет» жүйесінен тексеріңіз. Жауапта қате болуы мүмкін.')}
 function anchor(el,item){if(!/^https:\/\/(?:old\.adilet\.zan\.kz|adilet\.zan\.kz|www\.gov\.kz|eotinish\.kz|qamqor\.gov\.kz)\//.test(item?.url||''))return;let a=put(el,'a',item.label);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer'}
 function openLibrary(){dialog('Заң базасы');put(content,'p','43 құжат · 9 677 бап пен тармақ. Дерек күні 17.12.2026. Жеке сот шешімдері мен тарихи редакциялар кірмейді.');let form=put(content,'form',''),q=put(form,'input','');q.placeholder='Мысалы, ҚК 188-бап немесе жалақы';q.maxLength=140;q.required=true;let b=put(form,'button','Бапты іздеу');let out=put(content,'div','')
  function list(){out.replaceChildren();for(let d of sources.filter(d=>(d.act+d.title).toLowerCase().includes(q.value.toLowerCase())))anchor(out,{label:d.title+' ('+d.count+')',url:d.url})}
  q.oninput=list;list();form.onsubmit=async e=>{e.preventDefault();out.replaceChildren();b.disabled=true;b.textContent='Іздеп жатырмын…';try{let data=await api({mode:'lookup',text:q.value});if(!data.sources?.length){put(out,'p','Сәйкестік табылмады. Кодекс атауын және бапты бірге көрсетіңіз.');return}out.replaceChildren();data.sources.forEach((ref,i)=>{anchor(out,ref);put(out,'p',data.excerpts[i]+(data.excerpts[i].length===480?'…':''))})}catch{list();put(out,'p','Іздеу уақытша қолжетімсіз. Ресми мәтінді ашыңыз.')}finally{b.disabled=false;b.textContent='Бапты іздеу'}}}
-function route(q){if(/видео|сурет|фото|бейне|чат|жазба/i.test(q)&&/бермесең|төлемесең|жібермесең|ақша сұра|жариялай|таратам|таратпақ|требуе|опублику|вылож|разошл|перевед|заплат/i.test(q))return routes.find(r=>r.id==='blackmail');let best=null,max=0;for(let d of routes){let score=d.keywords.reduce((n,k)=>n+(q.toLowerCase().includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
+function route(q){const lower=q.toLowerCase();let best=null,max=0;for(let d of routes){let score=d.keywords.reduce((n,k)=>n+(lower.includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
 function showRefs(el,refs,title){if(!refs?.length)return;let d=put(el,'details','');put(d,'summary',title);refs.forEach(r=>anchor(d,r))}
-function local(el,r,reason,refs){put(el,'div',reason,'note');if(!r){put(el,'p','Оқиғаңызды автоматты түрде талдау мүмкін болмады. Тақырыпқа жақын үлгіні таңдаңыз немесе ресми бапты іздеңіз.');showRefs(el,refs,'Іздеуден табылған баптар');btn(el,'Бапты іздеу',openLibrary,'book');routes.forEach(t=>btn(el,t.title,()=>{el.replaceChildren();local(el,t,'Дайын түсіндірме')}));return ''}
+function local(el,r,reason,refs){put(el,'div',reason,'note');if(!r){put(el,'p','Оқиғаңызды автоматты түрде талдау мүмкін болмады. Тақырыпқа жақын үлгіні таңдаңыз немесе ресми бапты іздеңіз.');showRefs(el,refs,'Іздеуден табылған баптар');btn(el,'Бапты іздеу',openLibrary,'book');visibleRoutes().forEach(t=>btn(el,t.title,()=>{el.replaceChildren();local(el,t,'Дайын түсіндірме')}));return ''}
  put(el,'article',r.reply);let ol=put(el,'ol','');r.steps.forEach(s=>put(ol,'li',s));put(el,'h3','Қайда жүгінуге болады?');put(el,'p',r.where);put(el,'h3',r.ask);showRefs(el,r.refs,'Ресми дереккөздер');btn(el,'Өтініш үлгісін ашу',()=>edit(r.draft,r),'file');return r.reply+' '+r.ask}
 async function api(body,signal){let res=await fetch(endpoint+'/chat',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:signal||AbortSignal.timeout(55000)});if(!res.ok)throw Error('network');return res.json()}
-function scrub(s){return s.replace(/[\w.+-]+@[\w.-]+\.[a-z]+|(?:\+?\d[ ()-]*){10,19}/gi,'[дерек жасырылды]')}
-let selected=[],lastTopic='',lastDraft='',docTopic='',lastSummary=''
+function scrub(s){return s.replace(/[\w.+-]{1,80}@[\w.-]{1,180}\.[a-z]{1,24}|(?:\+?\d[ ()-]*){10,19}/gi,m=>'•'.repeat(Math.min(8,m.length)))}
+let selected=[],lastTopic='',lastDraft='',docTopic='',lastStory=''
 const names={blackmail:'Видеомен бопсалау',privacy:'Рұқсатсыз тарату',threat:'Қорқыту',safety:'Қауіп пен зорлық',fraud:'Алаяқтық',theft:'Ұрлық',debt:'Қарызды қайтару',witness:'Куәнің өтініші',salary:'Жалақы',shopping:'Тауарды қайтару',fine:'Айыппұлға шағым',rights:'Құқықты қорғау',complaint:'Тергеушіге шағым'}
 const accepts='.jpg,.jpeg,.png,.webp,.docx,.txt,.pdf,.md,.csv'
 function filebar(el){
@@ -693,12 +693,12 @@ function docMode(){
  dialog('Арыз жазу')
  put(content,'p','Оқиғаңызды жазыңыз немесе файл қосыңыз. Төменде лайықты үлгі мен тапсыру жолы көрсетіледі.')
  filebar(content)
- let ta=put(content,'textarea','');ta.id='situation';ta.placeholder='Мысалы, интернет дүкен тауар жібермеді. Ақшамды қалай қайтаруға болады?';ta.maxLength=12000;ta.value=input.value||historyList.at(-2)||'';ta.setAttribute('aria-label','Жағдайды сипаттаңыз');ta.addEventListener('paste',attachPaste)
+ let ta=put(content,'textarea','');ta.id='situation';ta.placeholder='Мысалы, интернет дүкен тауар жібермеді. Ақшамды қалай қайтаруға болады?';ta.maxLength=input.maxLength;ta.value=input.value||lastStory||'';ta.setAttribute('aria-label','Жағдайды сипаттаңыз');ta.addEventListener('paste',attachPaste);addCounter(ta)
  let sel=put(content,'select','');sel.setAttribute('aria-label','Үлгі түрі');sel.add(new Option('Жағдайға қарап таңдау',''));for(let d of visibleRoutes())sel.add(new Option(names[d.id],d.id))
  let result=put(content,'div','')
  function update(){
   result.replaceChildren()
-  const r=routes.find(x=>x.id===sel.value)||route(ta.value)||(!ta.value.trim()||ta.value===historyList.at(-2)?routes.find(x=>x.id===lastTopic):null)
+  const r=routes.find(x=>x.id===sel.value)||route(ta.value)||(!ta.value.trim()||ta.value===lastStory?routes.find(x=>x.id===lastTopic):null)
   let button=btn(result,'Жағдайыма сай арыз дайындау',()=>{
    if(!ta.value.trim()&&!selected.length&&!historyList.length){ta.focus();ta.placeholder='Алдымен оқиғаны жазыңыз немесе файл тіркеңіз.';return}
    if(!fileConsent())return
@@ -733,6 +733,7 @@ editor.onsubmit=async e=>{
  const asDoc=drafting;drafting=false
  if(!asDoc&&!fileConsent())return
  const user=scrub(input.value.trim())||'Тіркемелерді қарап, қандай әрекет жасай алатынымды түсіндіріңіз.'
+ lastStory=user
  const text=(docTopic?names[docTopic]+'. ':topic&&topic!=='Басқа жағдай'&&!historyList.length?topic+'. ':'')+(asDoc?'Арыз үлгісін дайындаңыз. ':'')+user
  let r=routes.find(x=>x.id===docTopic)||route(text)||route(historyList.filter((_,i)=>!(i%2)).join(' '))
  docTopic=''
@@ -741,7 +742,7 @@ editor.onsubmit=async e=>{
  body.classList.add('busy');$('.tracker span:last-child').classList.add('on')
  const mine=put(thread,'div',(files.length?'Тіркеме саны — '+files.length+'\n':'')+user,'msg mine');let el=put(thread,'div','','msg');put(el,'div','Qylmys AI','eyetag')
  let result=put(el,'div',files.length?'Тіркемелерді оқып, қатысты баптарды іздеп жатырмын…':'Сұрағыңызға қатысты заң баптарын іздеп жатырмын…')
- input.value='';selected=[];renderFiles();$('#send').disabled=true;$('#paper').disabled=true;mine.scrollIntoView({block:'start'})
+ input.value='';refreshCount();selected=[];renderFiles();$('#send').disabled=true;$('#paper').disabled=true;(user.length>900?el:mine).scrollIntoView({block:'start'})
  let response='',summary=''
  try{
   if(['blackmail','threat','safety'].includes(r?.id))put(resultWithReset(result),'p','Қауіп төніп тұрса, қауіпсіз жерге барып, 102 немесе 112 нөміріне хабарласыңыз. '+r.reply)
@@ -762,3 +763,33 @@ editor.onsubmit=async e=>{
 function resultWithReset(e){e.replaceChildren();return e}
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();editor.requestSubmit()}})
 
+
+const formatCount=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')
+function addCounter(field){
+ const meter=document.createElement('small')
+ meter.className='count'
+ meter.id=field.id+'Count'
+ field.setAttribute('aria-describedby',meter.id)
+ field.after(meter)
+ function update(){
+  const words=field.value.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)?.length||0
+  const left=field.maxLength-field.value.length
+  meter.textContent=formatCount(words)+' сөз · '+formatCount(left)+' таңба қалды'
+  meter.classList.toggle('near',left<=500)
+  field.classList.toggle('long',field.value.length>250)
+ }
+ field.addEventListener('input',update)
+ field.addEventListener('paste',e=>{
+  if(e.defaultPrevented||!e.clipboardData)return
+  const pasted=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n')
+  const left=field.maxLength-field.value.length+field.selectionEnd-field.selectionStart
+  if(pasted.length>left){
+   e.preventDefault()
+   alert('Мәтін сыймайды. '+formatCount(pasted.length-left)+' таңбаны қысқартыңыз немесе мәтінді бөліп жіберіңіз. Өрістегі жазбаңыз сақталды.')
+  }
+ })
+ update()
+ return update
+}
+const refreshCount=addCounter(input)
+document.addEventListener('click',()=>queueMicrotask(refreshCount))
