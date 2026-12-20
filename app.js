@@ -3,10 +3,6 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
   "id": "blackmail",
   "title": "Жеке материалды таратамын деп қорқыту",
   "keywords": [
-   "бопсала",
-   "шантаж",
-   "вымога",
-   "қорқытып ақша",
    "таратамын",
    "таратам",
    "таратпақ",
@@ -18,10 +14,8 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    "выложу",
    "разошлю",
    "угрожает выложить",
-   "требует деньги",
    "видео таратам",
    "масқаралаймын",
-   "ақша талап",
    "деньги или",
    "угрожает слить",
    "желіге салам",
@@ -34,8 +28,6 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    "елге көрсетем",
    "елге тарат",
    "таратып жібер",
-   "ақша бермесең",
-   "ақша жібермесең",
    "салып жібер",
    "выставлю в интернет",
    "если не перевед",
@@ -52,14 +44,14 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    "видео арқылы ақша",
    "видео жіберем"
   ],
-  "reply": "Жеке видеоны жібермеңіз және ол адаммен жалғыз кездеспеңіз. Егер видео таратамын деп ақша, мүлік немесе мүліктік әрекет талап етсе, ҚК 194-бабының 1-бөлігін тексеру қажет. Мүліктік талап болмаса, бұл бапты бірден қолдануға негіз жеткіліксіз.",
+  "reply": "Жеке материалды қайта жібермеңіз. Ол адаммен жалғыз кездеспеңіз. ҚК 194-бабының 1-бөлігінде қорқыту арқылы ақша, мүлік немесе мүліктік сипаттағы әрекет талап ету көзделген. Жариялаймын деп қорқыту мен материалды жариялау екі бөлек әрекет.",
   "steps": [
    "Хабарласқан аккаунтты, күнін, уақытын, хаттың толық контексін және жарияланымның сілтемесін сақтаңыз. Қауіпсіз болса, түпнұсқа хатты өшірмеңіз.",
    "Осы чатқа жеке видеоның өзін салмаңыз. Бөгде адамның жеке дерегін жауып, қорқытқан мәтінді ғана сипаттау жеткілікті.",
    "Қауіпсіз жерге барып, сенімді адамға айтыңыз. Қазір тікелей қауіп болса, 102 немесе 112 нөміріне хабарласыңыз.",
    "Ақша не қосымша фото жібермеңіз. Платформаға аккаунт пен хабарламаны көрсетіп шағым беріңіз."
   ],
-  "ask": "Қазір қауіпсіз жердесіз бе? Видео жарияланды ма? Нақты не талап етті?",
+  "ask": "Олар сізден нақты не талап етті?",
   "where": "Қауіп төнсе, 102 арқылы полицияға хабарласыңыз. Оқиға туралы полиция бөлімінде ауызша не жазбаша арыз бере аласыз. Қабылдағанын растайтын талонды сұраңыз.",
   "refs": [
    {
@@ -604,8 +596,59 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    }
   ],
   "draft": "[Тиісті прокурорға немесе тергеу бөлімінің бастығына]\n[Шағым иесі, процестік мәртебесі]\n\nШағым\n[Іс нөмірі] бойынша [күні] [нақты әрекет, әрекетсіздік немесе шешім] орын алды. Соның салдарынан [құқыққа әсері]. ҚПК-нің 105-бабына сәйкес мән-жайды тексеріп, [нақты өтінішті] қарауды және қабылданған шешімді жазбаша хабарлауды сұраймын.\nҚосымша [құжаттар].\n[Күні, қолы]"
+ },
+ {
+  "id": "pressure",
+  "title": "Ақша талап ету",
+  "keywords": [
+   "ақша талап",
+   "ақшамды талап",
+   "тиын талап",
+   "теңге талап",
+   "қорқытып ақша",
+   "ақша бермесең",
+   "ақша жібермесең",
+   "требует деньги",
+   "требуют деньги",
+   "бопсала",
+   "вымога",
+   "шантаж"
+  ],
+  "patterns": {
+   "disclose": "таратам|таратпақ|жариялай|жария етем|масқаралай|желіге сал|елге көрсет|салып жібер|разошл|опублику|вылож|скину всем|слив фото",
+   "money": "ақша(?:мды|ны|лай)?|ақшаңды|теңге|тенге|деньги|денег|тг(?![а-я])",
+   "coercion": "талап ет|талап қыл|талап қоя|бермесең|бермесен|әкелмесең|жібермесең|төлемесең|бер деп|бер дейді|әкел деп|әкел дейді|сұрап қорқ|қорқыт|бопсала|тартып ал|қысым жаса|вымога|требу[ею]|заплат|угрожа",
+   "force": "ұрам|ұрады|соғам|сабай|ұрып|ұрып-со|өлтір|сындыр|пышақ|күш қолдан|изобь|избить|побь|убью|побью|сломаю",
+   "other": "қарыз|несие|борыш|жалақы|алимент|айыппұл|сатушы|алаяқ|кредит|долг|займ|штраф|зарплат|мошенн",
+   "youth": "бала|мектеп|сынып|оқушы|жасөспірім|класс|школь|старш|ребят",
+   "bare": "^(?:(?:менің|біздің|бізден|менен|маған|мені|досым|досымның|достарым|көшеде|аулада|ауладағы|көшедегі|мектепте|мектептегі|үлкен|үлкендеу|ересек|жақын|тұратын|үйдің|жанында|көрші|көршінің|бір|біреулер|сыныптағы|балалар|бала|жігіттер|бопсалап,|жоғары|сынып|оқушылары|сыныптастарым|бопсалап|қорқытып|күнде|ақша|ақшамды|теңге|[0-9]+)\\s+){1,22}талап (?:етеді|етіп жүр|етіп жатыр|етті|етуде|қылады|қылып жүр)(?:[.,! ]+не істеймін|[.,! ]+не істеу керек)?[.!? ]*$",
+   "clear": "^(?:(?:менің|маған|мені|менен|досым|достарым|аулада|ауладағы|мектепте|мектептегі|көшеде|көшедегі|үлкен|ересек|көрші|балалар|бала|жігіттер|ол|олар|ақша|талап|етеді|етті|ертең|бүгін|кешке|келесі|аптада|теңге|[0-9]+)[ ,.:«»\"-]+){0,22}(?:ақша|теңге) (?:әкелмесең|бермесең|жібермесең)[ ,]+(?:ертең |ертең сені |сені )?(?:ұрамыз|ұрамын|ұрам|сабаймыз|сабаймын|ұрып кетеміз|соғамыз|соғамын)[»\" ,.-]*(?:деп қорқытты|дейді|деді|деп айтты|деп жатыр)?[.!? ]*$",
+   "replied": "^(?:(?:ол|олар|ертең|ақша|әкелмесең|бермесең|сені)[ ,«\"-]+){0,6}(?:ұрамыз|ұрамын|ұрам|сабаймыз|сабаймын|ұрып кетеміз|соғамыз|соғамын)[»\" ,.-]*(?:деп қорқытты|дейді|деді|деп айтты|деп жатыр)[.!? ]*$"
+  },
+  "reply": "Қауіп төніп тұрса, адам көп жерге барып, 102 немесе 112 нөміріне қоңырау шалыңыз. Ақша талап еткен адаммен жалғыз кездеспеңіз.",
+  "youth": "Олар қазір қасыңызда болса, дауласпай, ересектер бар қауіпсіз жерге өтіңіз. Қауіп төнсе, 102 немесе 112 нөміріне бірден қоңырау шалыңыз. Ата-анаңызға немесе сенетін ересек адамға бүгін айтыңыз.",
+  "steps": [
+   "Қауіпсіз жерге жеткен соң оқиға болған уақыт пен орынды, сұраған соманы және айтқан сөздерін жазып қойыңыз. Хаттар болса, өшірмеңіз.",
+   "Полицияға ақша талап еткенін айтып, қай жерде болғанын көрсетіңіз. Дәлел жинау үшін қайта кездесудің қажеті жоқ."
+  ],
+  "ask": "Ақша талап еткенде нақты не деді?",
+  "where": "Полицияға ауызша немесе жазбаша арыз бере аласыз. Қазір қауіп төнсе, арыз толтыруды күтпеңіз.",
+  "refs": [
+   {
+    "label": "ҚК 194-бап, 1-бөлік · Қорқытып алу",
+    "url": "https://old.adilet.zan.kz/kaz/docs/K1400000226#z194"
+   },
+   {
+    "label": "ҚПК 181-бап, 1–2-бөліктер · Арыз беру",
+    "url": "https://old.adilet.zan.kz/kaz/docs/K1400000231#z181"
+   }
+  ],
+  "draft": "Кімге: [Полиция бөлімінің атауы]\nКімнен: [Аты-жөні, мекенжайы, жеке басын куәландыратын құжат туралы мәлімет және қауіпсіз байланыс тәсілі]\n\nАрыз\nОқиға күні мен уақыты: [Оқиға күні] [Уақыты]\nОқиға орны: [Оқиға орны]\nМенен ақша талап еткен адам немесе адамдар: [Сипаттамасы]\nТалап еткен сома: [Сома, белгілі болса]\nОқиғаның мән-жайы: [Не айтылды, қандай әрекет жасалды]\nОсы деректерді тіркеп, тексеруді, қауіпсіздігімді қамтамасыз ету шараларын қарауды және нәтижесін маған хабарлауды сұраймын.\nҚосымша: [Дәлелдер тізімі]\nКүні: [Арыз күні]\nҚолы: __________________",
+  "why": "ҚК 194-бабының 1-бөлігі қорқытып ақша талап етуге қатысты. Осы бапты қолдану үшін ақша талап еткенімен қатар қандай қауіп төндіргенін де білу керек.",
+  "forceText": "Сізден ақша талап етіп, бермесеңіз күш қолданатынын айтқан. Бұл екі белгі де ҚК 194-бабының 1-бөлігінде көрсетілген."
  }
-];
+]
+;
 const $=q=>document.querySelector(q),input=$('#question'),body=document.body,thread=$('#thread'),paths={
 book:'M12 6Q6 2 2 5V20Q6 17 12 21Q18 17 22 20V5Q18 2 12 6V21',
 plus:'M12 4V20M4 12H20',send:'M21 3L14 21L10 14L3 10L21 3L10 14',shield:'M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12L11 15L16 9',
@@ -618,15 +661,15 @@ function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 document.querySelectorAll('i[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i));
 const topics=[['chat','Хат арқылы қорқыту','WhatsApp-та қорқытып жатыр','Маған WhatsApp-та қорқытып хат жазып жатыр. Өзімді қалай қорғай аламын?'],['shield','Жеке видео','Видеомды таратпақ','Менің рұқсатымсыз жеке видеомды таратамын деп қорқытып жатыр. Не істеймін?'],['mobile','Рұқсатсыз жариялау','Суретімді жариялады','Менің суретімді келісімімсіз әлеуметтік желіге жариялады. Қалай өшіртемін?'],['coin','Алаяқтық','Алаяққа ақша жібердім','Алаяққа ақша аударып қойдым. Қайда хабарласамын?'],['bag','Жалақы','',''],['chat','Басқа жағдай','','']];
 function btn(el,t,event,k){let b=document.createElement('button');b.type='button';if(k)b.innerHTML='<i>'+icon(k)+'</i>';b.append(t);b.onclick=event;el.append(b);return b}
-let topic='',historyList=[],drafting=false,controller;
+let topic='',historyList=[],asked=[],drafting=false,controller;
 function pick(n){body.classList.add('picked');topic=topics[n][1];$('.tracker span:nth-child(2)').classList.add('on');input.placeholder=n===5?'Не болғанын жазыңыз…':topic+'. Не болды? Қашан болды?';input.focus()}
 topics.forEach(([k,t,label,s],i)=>{btn($('#choices'),t,()=>pick(i),k);if(i<(body.classList.contains('night')?3:4))btn($('#samples'),label,()=>{input.value=s;input.focus()},k)})
 
 const endpoint='https://islammm--qylmys-kz-public.us-east.modal.run',modalBox=$('#modal'),content=$('#content');
 function put(el,tag,text,cls){let child=document.createElement(tag);child.textContent=text;if(cls)child.className=cls;el.append(child);return child}
 function dialog(t){content.replaceChildren();$('#dtitle').textContent=t;if(!modalBox.open)modalBox.showModal();modalBox.scrollTop=0}
-function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;lastStory='';lastSources=[];savedDraftTopic=null;content.replaceChildren();controller=null;historyList=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
-function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Тіркемелеріңіз, сұрағыңыз бен алдыңғы екі сұрақ-жауаптың қысқа үзінділері Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Арызды өңдеу терезесіндегі деректер мен қолжазба фотоларынан PDF құрылғыңызда жасалады. Құжатты WhatsApp арқылы жіберуді өзіңіз растайсыз. Бұл жеке нөмір, мемлекеттік органның қабылдау арнасы емес.');put(content,'h3','Жеке өмірді қорғау')
+function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;lastStory='';lastSources=[];savedDraftTopic=null;content.replaceChildren();controller=null;historyList=[];asked=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
+function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Сұрағыңыз, алдыңғы үш сұрақ-жауаптың қысқа үзінділері мен бұрын қойылған үшке дейінгі нақтылау сұрағы Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Арызды өңдеу терезесіндегі деректер мен қолжазба фотоларынан PDF құрылғыңызда жасалады. Құжатты WhatsApp арқылы жіберуді өзіңіз растайсыз. Бұл жеке нөмір, мемлекеттік органның қабылдау арнасы емес.');put(content,'h3','Жеке өмірді қорғау')
  put(content,'p','Сайттағы әңгіме басқа келушілерге көрсетілмейді. Талдауға жіберілген файлдардағы жеке деректер автоматты түрде өшірілмейді. Ортақ құрылғы қолдансаңыз, соңында «Жаңа чат» батырмасын басыңыз.')
  anchor(content,{label:'ҚР Конституциясының 21-бабы',url:'https://old.adilet.zan.kz/kaz/docs/K2600000000#z110'})
  anchor(content,{label:'Дербес деректер және оларды қорғау туралы заң',url:'https://old.adilet.zan.kz/kaz/docs/Z1300000094'})
@@ -635,13 +678,22 @@ function anchor(el,item){if(!/^https:\/\/(?:old\.adilet\.zan\.kz|adilet\.zan\.kz
 function openLibrary(){dialog('Заң базасы');put(content,'p','43 құжат · 9 677 бап пен тармақ. Дерек күні 17.12.2026. Жеке сот шешімдері мен тарихи редакциялар кірмейді.');let form=put(content,'form',''),q=put(form,'input','');q.placeholder='Мысалы, ҚК 188-бап немесе жалақы';q.maxLength=140;q.required=true;let b=put(form,'button','Бапты іздеу');let out=put(content,'div','')
  function list(){out.replaceChildren();for(let d of sources.filter(d=>(d.act+d.title).toLowerCase().includes(q.value.toLowerCase())))anchor(out,{label:d.title+' ('+d.count+')',url:d.url})}
  q.oninput=list;list();form.onsubmit=async e=>{e.preventDefault();out.replaceChildren();b.disabled=true;b.textContent='Іздеп жатырмын…';try{let data=await api({mode:'lookup',text:q.value});if(!data.sources?.length){put(out,'p','Сәйкестік табылмады. Кодекс атауын және бапты бірге көрсетіңіз.');return}out.replaceChildren();data.sources.forEach((ref,i)=>{anchor(out,ref);put(out,'p',data.excerpts[i]+(data.excerpts[i].length===480?'…':''))})}catch{list();put(out,'p','Іздеу уақытша қолжетімсіз. Ресми мәтінді ашыңыз.')}finally{b.disabled=false;b.textContent='Бапты іздеу'}}}
-function route(q){const lower=q.toLowerCase();let best=null,max=0;for(let d of routes){let score=d.keywords.reduce((n,k)=>n+(lower.includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
+function demandHas(kind,text){
+ const rule=routes.find(r=>r.id==='pressure').patterns[kind]
+ return new RegExp(rule,'u').test(text.toLowerCase().trim().replace(/\s+/gu,' '))
+}
+function route(q){
+ const lower=q.toLowerCase()
+ const has=k=>demandHas(k,q)
+ if(has('disclose')||(/видео|сурет|фото|бейне/u.test(lower)&&(has('coercion')||lower.includes('ақша сұра'))))return routes.find(r=>r.id==='blackmail')
+ if(has('money')&&(has('coercion')||has('force'))&&(!has('other')||has('force')||lower.includes('қорқыт')))return routes.find(r=>r.id==='pressure')
+ let best=null,max=0;for(let d of routes){if(d.id==='pressure'&&has('other'))continue;let score=d.keywords.reduce((n,k)=>n+(lower.includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
 function showRefs(el,refs,title){if(!refs?.length)return;let d=put(el,'details','');put(d,'summary',title);refs.forEach(r=>anchor(d,r))}
 function local(el,r,reason,refs){return fallbackCase(el,r,reason,refs)}
 async function api(body,signal){let res=await fetch(endpoint+'/chat',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:signal||AbortSignal.timeout(55000)});if(!res.ok)throw Error('network');return res.json()}
 function scrub(s){return s.replace(/[\w.+-]{1,80}@[\w.-]{1,180}\.[a-z]{1,24}|(?:\+?\d[ ()-]*){10,19}/gi,m=>'•'.repeat(Math.min(8,m.length)))}
 let selected=[],lastTopic='',lastDraft='',docTopic='',lastStory=''
-const names={blackmail:'Видеомен бопсалау',privacy:'Рұқсатсыз тарату',threat:'Қорқыту',safety:'Қауіп пен зорлық',fraud:'Алаяқтық',theft:'Ұрлық',debt:'Қарызды қайтару',witness:'Куәнің өтініші',salary:'Жалақы',shopping:'Тауарды қайтару',fine:'Айыппұлға шағым',rights:'Құқықты қорғау',complaint:'Тергеушіге шағым'}
+const names={blackmail:'Видеомен бопсалау',privacy:'Рұқсатсыз тарату',threat:'Қорқыту',pressure:'Ақша талап ету',safety:'Қауіп пен зорлық',fraud:'Алаяқтық',theft:'Ұрлық',debt:'Қарызды қайтару',witness:'Куәнің өтініші',salary:'Жалақы',shopping:'Тауарды қайтару',fine:'Айыппұлға шағым',rights:'Құқықты қорғау',complaint:'Тергеушіге шағым'}
 const accepts='.jpg,.jpeg,.png,.webp,.docx,.txt,.pdf,.md,.csv'
 function filebar(el){
  let box=put(el,'div','','filebar')
@@ -747,14 +799,17 @@ editor.onsubmit=async e=>{
  thread.querySelectorAll('details.caseForm[open]').forEach(box=>box.open=false)
  let response='',summary=''
  try{
-  if(['blackmail','threat','safety'].includes(r?.id))put(resultWithReset(result),'p','Қауіп төніп тұрса, қауіпсіз жерге барып, 102 немесе 112 нөміріне хабарласыңыз. '+r.reply)
-  const d=await api({text,history:historyList.slice(-4),draft:asDoc,files:await encode(files)},pending.signal)
+  if(r?.id==='pressure')put(resultWithReset(result),'p',r[demandHas('youth',text)?'youth':'reply'])
+  else if(['blackmail','threat','safety'].includes(r?.id))put(resultWithReset(result),'p','Қауіп төніп тұрса, қауіпсіз жерге барып, 102 немесе 112 нөміріне хабарласыңыз. '+r.reply)
+  const d=await api({text,history:historyList.slice(-6),asked:asked.slice(),draft:asDoc,files:await encode(files)},pending.signal)
   if(pending!==controller)return
   result.replaceChildren()
   if(d.topic)r=routes.find(t=>t.id===d.topic)||r
-  if(['blackmail','threat','safety'].includes(r?.id))put(result,'p','Егер қазір қауіп төніп тұрса, қауіпсіз жерге барып, 102 немесе 112 нөміріне дереу хабарласыңыз.')
+
   summary=d.summary||''
-  if(d.answer){response=d.answer;lastDraft=d.draft||'';lastSources=d.sources||[];savedDraftTopic=r;answerBody(result,d,r,asDoc)}
+  if(d.answer){
+   if(d.question&&asked.length<3&&!asked.includes(d.question))asked.push(d.question)
+   response=d.answer;lastDraft=d.draft||'';lastSources=d.sources||[];savedDraftTopic=r;answerBody(result,d,r,asDoc)}
   else{
    response=local(result,r,(errors[d.error]||'AI жауабы алынбады.')+(files.length?' Бұл жауап тіркемеге сүйенбейді.':'')+(r?' Дайын түсіндірме.':''),d.sources)
    if(files.length)btn(result,'Тіркемелерді қайта таңдау',()=>{input.value=user;addFiles(files)})
@@ -1134,7 +1189,7 @@ const areaNames={
  family:'Отбасы құқығы',mixed:'Бірнеше құқық саласы',other:'Өзге құқықтық мәселе',
  uncertain:'Жағдайды нақтылау қажет'
 }
-const topicsByArea={debt:'civil',shopping:'civil',fine:'administrative',salary:'labour',theft:'criminal',fraud:'criminal',blackmail:'criminal',complaint:'procedure',witness:'procedure',privacy:'mixed',threat:'uncertain',safety:'uncertain',rights:'uncertain'}
+const topicsByArea={pressure:'uncertain',debt:'civil',shopping:'civil',fine:'administrative',salary:'labour',theft:'criminal',fraud:'criminal',blackmail:'criminal',complaint:'procedure',witness:'procedure',privacy:'mixed',threat:'uncertain',safety:'uncertain',rights:'uncertain'}
 function privacyBox(field){
  const box=document.createElement('aside')
  box.className='privacyBox'
@@ -1151,7 +1206,7 @@ function areaFor(key,r){
 }
 function areaBadge(el,label){
  const tag=put(el,'div','','areaBadge')
- put(tag,'span',label===areaNames.uncertain?'Алдын ала талдау':'Ықтимал бағыт')
+ put(tag,'span',label===areaNames.uncertain?'Талдау':'Құқық саласы')
  put(tag,'strong',label)
  return tag
 }
@@ -1211,9 +1266,9 @@ function replyAction(el,ctx,asDoc){
 }
 function answerBody(el,d,r,asDoc){
  const inferred=topicsByArea[r?.id]
- if((d.area==='uncertain'&&!d.draft)||(d.area&&inferred&&areaNames[d.area]&&d.area!==inferred&&!['mixed','uncertain'].includes(inferred)&&!['mixed','uncertain'].includes(d.area)))r=null
+ if((d.area==='uncertain'&&!d.draft&&r?.id!=='pressure')||(d.area&&inferred&&areaNames[d.area]&&d.area!==inferred&&!['mixed','uncertain'].includes(inferred)&&!['mixed','uncertain'].includes(d.area)))r=null
  const area=areaFor(d.area,r)
- const uncertain=d.area==='uncertain'&&!d.draft
+ const uncertain=d.area==='uncertain'&&!d.draft&&r?.id!=='pressure'
  const ctx={draft:d.draft||contextForm(lastStory,uncertain?null:r),route:uncertain?null:r,
   sources:d.sources||[],area,generated:!!d.draft}
  areaBadge(el,area)
@@ -1226,17 +1281,28 @@ function answerBody(el,d,r,asDoc){
 }
 function fallbackCase(el,r,reason,refs,story=lastStory){
  put(el,'div',reason,'note')
- const area=areaFor('',r)
+ const demand=r?.id==='pressure'
+ const shortReply=demand&&historyList.length===2&&demandHas('bare',historyList[0])&&demandHas('replied',story)
+ const clear=demand&&(demandHas('clear',story)||shortReply)
+ const area=areaFor(clear?'criminal':'',r)
+ let question=''
  areaBadge(el,area)
  if(!r){
   put(el,'p','Оқиғаның қашан болғанын, қандай зиян келгенін және не сұрайтыныңызды нақтылап көріңіз. Әзірге сөздеріңізді жалпы арыз үлгісіне көшіре аласыз.')
   showRefs(el,refs,'Іздеу нәтижесі')
   btn(el,'Бапты іздеу',openLibrary,'book')
  }else{
-  put(el,'article',r.reply)
+  if(demand){
+   const lead=demandHas('youth',shortReply?historyList[0]:story)?r.youth:r.reply
+   put(el,'article',lead+'\n\n'+(clear?r.forceText:r.why))
+   if(!clear&&demandHas('bare',story)&&demandHas('money',story)&&asked.length<3&&!asked.includes(r.ask)){
+    question=r.ask
+    asked.push(question)
+   }
+  }else put(el,'article',r.reply)
   const list=put(el,'ol','')
   r.steps.forEach(s=>put(list,'li',s))
-  put(el,'h3','Қайда жүгінуге болады?');put(el,'p',r.where);put(el,'h3',r.ask)
+  put(el,'h3','Қайда жүгіну керек');put(el,'p',r.where);if(question)put(el,'h3',question)
   showRefs(el,r.refs,'Ресми дереккөздер')
  }
  replyAction(el,{route:r,draft:contextForm(story,r),area,sources:[]},false)
@@ -1245,7 +1311,7 @@ function fallbackCase(el,r,reason,refs,story=lastStory){
   const options=put(el,'details','');put(options,'summary','Басқа тақырыптар')
   visibleRoutes().forEach(t=>btn(options,t.title,()=>{el.replaceChildren();fallbackCase(el,t,'Дайын түсіндірме',[],story)}))
  }
- return r?r.reply+' '+r.ask:''
+ return r?r.reply+' '+question:''
 }
 
 
