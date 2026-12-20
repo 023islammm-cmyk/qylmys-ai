@@ -625,15 +625,15 @@ topics.forEach(([k,t,label,s],i)=>{btn($('#choices'),t,()=>pick(i),k);if(i<(body
 const endpoint='https://islammm--qylmys-kz-public.us-east.modal.run',modalBox=$('#modal'),content=$('#content');
 function put(el,tag,text,cls){let child=document.createElement(tag);child.textContent=text;if(cls)child.className=cls;el.append(child);return child}
 function dialog(t){content.replaceChildren();$('#dtitle').textContent=t;if(!modalBox.open)modalBox.showModal();modalBox.scrollTop=0}
-function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;lastStory='';content.replaceChildren();controller=null;historyList=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
-function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Тіркемелеріңіз, сұрағыңыз бен алдыңғы екі сұрақ-жауаптың қысқа үзінділері Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Құжат жобасын өңдегенде өрістегі мазмұн автоматты түрде жіберілмейді.');put(content,'h3','Жауапты тексеріңіз');put(content,'p','Қорда 2026 жылғы 17 желтоқсандағы 43 құжат бар. Оқиға күніне сай редакцияны «Әділет» жүйесінен тексеріңіз. Жауапта қате болуы мүмкін.')}
+function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;lastStory='';lastSources=[];savedDraftTopic=null;content.replaceChildren();controller=null;historyList=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
+function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Тіркемелеріңіз, сұрағыңыз бен алдыңғы екі сұрақ-жауаптың қысқа үзінділері Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Арызды өңдеу терезесіндегі деректер мен қолжазба фотоларынан PDF құрылғыңызда жасалады. Құжатты WhatsApp арқылы жіберуді өзіңіз растайсыз. Бұл жеке нөмір, мемлекеттік органның қабылдау арнасы емес.');put(content,'h3','Жауапты тексеріңіз');put(content,'p','Қорда 2026 жылғы 17 желтоқсандағы 43 құжат бар. Оқиға күніне сай редакцияны «Әділет» жүйесінен тексеріңіз. Жауапта қате болуы мүмкін.')}
 function anchor(el,item){if(!/^https:\/\/(?:old\.adilet\.zan\.kz|adilet\.zan\.kz|www\.gov\.kz|eotinish\.kz|qamqor\.gov\.kz)\//.test(item?.url||''))return;let a=put(el,'a',item.label);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer'}
 function openLibrary(){dialog('Заң базасы');put(content,'p','43 құжат · 9 677 бап пен тармақ. Дерек күні 17.12.2026. Жеке сот шешімдері мен тарихи редакциялар кірмейді.');let form=put(content,'form',''),q=put(form,'input','');q.placeholder='Мысалы, ҚК 188-бап немесе жалақы';q.maxLength=140;q.required=true;let b=put(form,'button','Бапты іздеу');let out=put(content,'div','')
  function list(){out.replaceChildren();for(let d of sources.filter(d=>(d.act+d.title).toLowerCase().includes(q.value.toLowerCase())))anchor(out,{label:d.title+' ('+d.count+')',url:d.url})}
  q.oninput=list;list();form.onsubmit=async e=>{e.preventDefault();out.replaceChildren();b.disabled=true;b.textContent='Іздеп жатырмын…';try{let data=await api({mode:'lookup',text:q.value});if(!data.sources?.length){put(out,'p','Сәйкестік табылмады. Кодекс атауын және бапты бірге көрсетіңіз.');return}out.replaceChildren();data.sources.forEach((ref,i)=>{anchor(out,ref);put(out,'p',data.excerpts[i]+(data.excerpts[i].length===480?'…':''))})}catch{list();put(out,'p','Іздеу уақытша қолжетімсіз. Ресми мәтінді ашыңыз.')}finally{b.disabled=false;b.textContent='Бапты іздеу'}}}
 function route(q){const lower=q.toLowerCase();let best=null,max=0;for(let d of routes){let score=d.keywords.reduce((n,k)=>n+(lower.includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
 function showRefs(el,refs,title){if(!refs?.length)return;let d=put(el,'details','');put(d,'summary',title);refs.forEach(r=>anchor(d,r))}
-function local(el,r,reason,refs){put(el,'div',reason,'note');if(!r){put(el,'p','Оқиғаңызды автоматты түрде талдау мүмкін болмады. Тақырыпқа жақын үлгіні таңдаңыз немесе ресми бапты іздеңіз.');showRefs(el,refs,'Іздеуден табылған баптар');btn(el,'Бапты іздеу',openLibrary,'book');visibleRoutes().forEach(t=>btn(el,t.title,()=>{el.replaceChildren();local(el,t,'Дайын түсіндірме')}));return ''}
+function local(el,r,reason,refs){put(el,'div',reason,'note');if(!r){btn(el,'Жалпы арыз үлгісін толтыру',()=>edit(commonForm),'file');put(el,'p','Оқиғаңызды автоматты түрде талдау мүмкін болмады. Тақырыпқа жақын үлгіні таңдаңыз немесе ресми бапты іздеңіз.');showRefs(el,refs,'Іздеуден табылған баптар');btn(el,'Бапты іздеу',openLibrary,'book');visibleRoutes().forEach(t=>btn(el,t.title,()=>{el.replaceChildren();local(el,t,'Дайын түсіндірме')}));return ''}
  put(el,'article',r.reply);let ol=put(el,'ol','');r.steps.forEach(s=>put(ol,'li',s));put(el,'h3','Қайда жүгінуге болады?');put(el,'p',r.where);put(el,'h3',r.ask);showRefs(el,r.refs,'Ресми дереккөздер');btn(el,'Өтініш үлгісін ашу',()=>edit(r.draft,r),'file');return r.reply+' '+r.ask}
 async function api(body,signal){let res=await fetch(endpoint+'/chat',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:signal||AbortSignal.timeout(55000)});if(!res.ok)throw Error('network');return res.json()}
 function scrub(s){return s.replace(/[\w.+-]{1,80}@[\w.-]{1,180}\.[a-z]{1,24}|(?:\+?\d[ ()-]*){10,19}/gi,m=>'•'.repeat(Math.min(8,m.length)))}
@@ -680,21 +680,24 @@ function guidelines(el,r){
  put(el,'h3','Құқықтық негізді тексеріңіз');put(el,'p',r.reply)
  for(let ref of r.refs)anchor(el,ref)
 }
-function edit(text,r=null){dialog('Арыз жобасын өңдеу');put(content,'p','Жобаны тексеріп, жақшадағы тұстарды өз құрылғыңызда толтырыңыз. Сайт арызды мекемеге жібермейді.')
- let area=put(content,'textarea','');area.value=text;area.setAttribute('aria-label','Жобаны өңдеу')
- btn(content,'TXT жүктеу',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',area.value],{type:'text/plain;charset=utf-8'}));a.download='Qylmys-otinish.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'file')
- let copy=btn(content,'Көшіру',async()=>{try{await navigator.clipboard.writeText(area.value);copy.textContent='Көшірілді'}catch{area.select();copy.textContent='Мәтінді белгіледім'}})
- btn(content,'Басып шығару',()=>{let pres=put(body,'div',area.value,'print');try{window.print()}finally{pres.remove()}})
- guidelines(content,r)
-}
 function visibleRoutes(){return routes.filter(r=>r.id!=='witness'||/куә|свидетел/i.test(input.value+' '+historyList.join(' ')))}
-function docMode(){
+function docMode(story=input.value||lastStory||'',kind=''){
  if(controller)return
  dialog('Арыз жазу')
- put(content,'p','Оқиғаңызды жазыңыз немесе файл қосыңыз. Төменде лайықты үлгі мен тапсыру жолы көрсетіледі.')
+ const quick=put(content,'div','','quick')
+ const openForm=(photo,blank=false)=>{
+  const r=blank?null:routes.find(x=>x.id===sel.value)||route(ta.value)||(ta.value===lastStory?routes.find(x=>x.id===lastTopic):null)
+  const recent=!blank&&ta.value===lastStory&&(!sel.value||sel.value===lastTopic)
+  const source=(recent&&lastDraft)||r?.draft||(blank?commonForm:personalForm(ta.value))
+  edit(source,r,recent?lastSources:[],photo,()=>docMode(ta.value,sel.value))
+ }
+ btn(quick,'Бос үлгіні толтыру',()=>openForm(false,true),'file').id='blankForm'
+ btn(quick,'Қолжазбаны фотоға түсіру',()=>openForm(true),'mobile').id='handForm'
+ put(content,'p','Немесе жағдайыңызды жазыңыз. Тиісті баптарды іздеп, арыз жобасын дайындаймын. Аты-жөніңізді кейін PDF жасағанда енгізіңіз.','note')
  filebar(content)
- let ta=put(content,'textarea','');ta.id='situation';ta.placeholder='Мысалы, интернет дүкен тауар жібермеді. Ақшамды қалай қайтаруға болады?';ta.maxLength=input.maxLength;ta.value=input.value||lastStory||'';ta.setAttribute('aria-label','Жағдайды сипаттаңыз');ta.addEventListener('paste',attachPaste);addCounter(ta)
+ let ta=put(content,'textarea','');ta.id='situation';ta.placeholder='Не болды? Мысалы, WhatsApp-та жеке видеомды таратамын деп ақша сұрады.';ta.maxLength=input.maxLength;ta.value=story;ta.setAttribute('aria-label','Жағдайды сипаттаңыз');ta.addEventListener('paste',attachPaste);addCounter(ta)
  let sel=put(content,'select','');sel.setAttribute('aria-label','Үлгі түрі');sel.add(new Option('Жағдайға қарап таңдау',''));for(let d of visibleRoutes())sel.add(new Option(names[d.id],d.id))
+ sel.value=kind
  let result=put(content,'div','')
  function update(){
   result.replaceChildren()
@@ -706,25 +709,29 @@ function docMode(){
    docTopic=sel.value;drafting=true;modalBox.close();editor.requestSubmit()
   },'file');button.className='primary'
   put(result,'p','Жеке видеоны жібермеңіз. Деректерді жасырыңыз. Мәтін мен тіркемені Anthropic өңдейді.','note')
-  if(lastDraft)btn(result,'Соңғы жобаны ашу',()=>edit(lastDraft,r))
+  if(lastDraft)btn(result,'Соңғы жобаны ашу',()=>edit(lastDraft,savedDraftTopic,lastSources))
   if(r){
    put(result,'h3','Ұсынылатын үлгі · '+names[r.id])
    if(['blackmail','threat','safety'].includes(r.id))put(result,'p','Қазір қауіп болса, дереу қауіпсіз жерге барып, 102 немесе 112 нөміріне хабарласыңыз.')
-   let draft=put(result,'div',r.draft,'sample');btn(result,'Үлгіні өңдеу',()=>edit(r.draft,r));guidelines(result,r)
+   let draft=put(result,'div',r.draft,'sample');btn(result,'Үлгіні толтыру',()=>openForm(false));btn(result,'Қолмен жазып, фото қосу',()=>openForm(true));guidelines(result,r)
   }else{
-   put(result,'h3','Дайын үлгілер')
+   put(result,'h3','Жалпы арыз үлгісі')
+   put(result,'div',personalForm(ta.value),'sample')
+   btn(result,'Осы үлгіні толтыру',()=>openForm(false))
+   put(result,'h3','Басқа үлгілер')
    for(let d of visibleRoutes())btn(result,names[d.id],()=>{sel.value=d.id;update();sel.scrollIntoView({block:'start'})})
   }
  }
  sel.onchange=update;ta.oninput=update;update()
 }
 function answerBody(el,d,r,asDoc){
+ const questionAtSend=lastStory
  let txt=d.answer.replace(/\*\*/g,'');put(el,'article',txt)
  if(d.summary){let box=put(el,'details','');put(box,'summary','Файлдан оқылған мәліметті тексеру');put(box,'article',d.summary)}
  showRefs(el,d.sources,'Жауаптағы баптар');showRefs(el,d.suggested,'Салыстырып көруге болатын баптар')
- if(d.draft){let draft=d.draft;put(el,'h3','Арыз жобасы');put(el,'div',draft,'sample');btn(el,'Өңдеу және жүктеу',()=>edit(draft,r),'file')}
- else btn(el,asDoc?'Мәтінді өңдеу':'Арыз жазу',()=>asDoc?edit(txt,r):docMode(),'file')
- if(r)btn(el,'Дайын үлгіні көру',()=>edit(r.draft,r),'file')
+ if(d.draft){let draft=d.draft;put(el,'h3','Арыз жобасы');put(el,'div',draft,'sample');btn(el,'Толтыру және PDF жасау',()=>edit(draft,r,d.sources),'file');btn(el,'Қолжазбаның фотосын тіркеу',()=>edit(draft,r,d.sources,true),'mobile')}
+ else btn(el,asDoc?'Арыз үлгісін толтыру':'Арыз жазу',()=>asDoc?edit(r?.draft||personalForm(questionAtSend),r,d.sources):docMode(),'file')
+ if(r)btn(el,'Дайын үлгіні көру',()=>edit(r.draft,r,d.sources),'file')
  put(el,'p','Бұл оқу мақсатындағы жауап. Бапты, мерзімді және арызды тапсырар алдында заңгермен тексеріңіз.','note')
 }
 const errors={limit:'Бүгінгі AI сұрау шегі аяқталды.',invalid_file:'Файлды оқу мүмкін болмады. Құлыпталмаған PDF, мәтіні бар DOCX немесе анық фото тіркеңіз. Беттер санын және көлемін тексеріңіз.',unreadable:'Тіркемені сенімді оқу мүмкін болмады. Анық сурет немесе қысқа үзінді жіберіңіз.',reader:'Файлды оқу қызметімен байланыс болмады.',citation:'Бап нөмірі дереккөзбен сәйкес келмеді. AI жауабы көрсетілмеді.',empty:'Толық жауап алу мүмкін болмады.',service:'AI қызметі уақытша қолжетімсіз.'}
@@ -737,6 +744,7 @@ editor.onsubmit=async e=>{
  const text=(docTopic?names[docTopic]+'. ':topic&&topic!=='Басқа жағдай'&&!historyList.length?topic+'. ':'')+(asDoc?'Арыз үлгісін дайындаңыз. ':'')+user
  let r=routes.find(x=>x.id===docTopic)||route(text)||route(historyList.filter((_,i)=>!(i%2)).join(' '))
  docTopic=''
+ lastSources=[];savedDraftTopic=null;lastDraft=''
  const pending=controller=new AbortController(),files=selected
  const timer=setTimeout(()=>pending.abort(),158000)
  body.classList.add('busy');$('.tracker span:last-child').classList.add('on')
@@ -752,7 +760,7 @@ editor.onsubmit=async e=>{
   if(d.topic)r=routes.find(t=>t.id===d.topic)||r
   if(['blackmail','threat','safety'].includes(r?.id))put(result,'p','Егер қазір қауіп төніп тұрса, қауіпсіз жерге барып, 102 немесе 112 нөміріне дереу хабарласыңыз.')
   summary=d.summary||''
-  if(d.answer){response=d.answer;lastDraft=d.draft||'';answerBody(result,d,r,asDoc)}
+  if(d.answer){response=d.answer;lastDraft=d.draft||'';lastSources=d.sources||[];savedDraftTopic=r;answerBody(result,d,r,asDoc)}
   else{
    response=local(result,r,(errors[d.error]||'AI жауабы алынбады.')+(files.length?' Бұл жауап тіркемеге сүйенбейді.':'')+(r?' Дайын түсіндірме.':''),d.sources)
    if(files.length)btn(result,'Тіркемелерді қайта таңдау',()=>{input.value=user;addFiles(files)})
@@ -793,3 +801,343 @@ function addCounter(field){
 }
 const refreshCount=addCounter(input)
 document.addEventListener('click',()=>queueMicrotask(refreshCount))
+
+// Generated documents and camera images never leave this device via the analysis API.
+const pdfAssets=new URL('pdf/',document.currentScript.src)
+let loadPDF
+function preparePDF(){
+ if(!loadPDF){
+  const load=name=>new Promise((ok,fail)=>{
+   const js=document.createElement('script');js.src=new URL(name,pdfAssets);js.onload=ok;js.onerror=fail;document.head.append(js)
+  })
+  loadPDF=Promise.all([load('pdf-lib.min.js'),load('fontkit.umd.min.js'),fetch(new URL('NotoSerif-Regular.ttf',pdfAssets)).then(r=>{if(!r.ok)throw Error('font');return r.arrayBuffer()})]).catch(err=>{loadPDF=null;throw err})
+ }
+ return loadPDF
+}
+async function readPicture(file){
+ const url=URL.createObjectURL(file),im=new Image()
+ try{
+  im.src=url
+  await im.decode()
+  if(!im.naturalWidth||im.naturalWidth*im.naturalHeight>52000000)throw Error('resolution')
+  const scale=Math.min(1,2450/Math.max(im.naturalWidth,im.naturalHeight))
+  const canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(im.naturalWidth*scale))
+  canvas.height=Math.max(1,Math.round(im.naturalHeight*scale))
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)
+  ctx.drawImage(im,0,0,canvas.width,canvas.height)
+  const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.91))
+  canvas.width=1;canvas.height=1
+  if(!jpeg)throw Error('image')
+  return {jpeg,rotation:0}
+ }finally{URL.revokeObjectURL(url);im.src=''}
+}
+async function makeApplicationPDF(text,pics,refs){
+ const [,,fontBytes]=await preparePDF()
+ const {PDFDocument,rgb,degrees}=window.PDFLib
+ const pdf=await PDFDocument.create()
+ pdf.registerFontkit(window.fontkit)
+ const font=await pdf.embedFont(fontBytes,{subset:true})
+ pdf.setTitle('Арыз');pdf.setCreator('Qylmys AI');pdf.setProducer('Qylmys AI')
+ const glyphs=new Set(font.getCharacterSet()),missing=new Set()
+ const safe=value=>Array.from(value.replace(/\t/g,'    ').normalize('NFC')).map(c=>{
+  if(glyphs.has(c.codePointAt(0)))return c
+  if(/[\u200b-\u200f\ufe0f\ufeff]/.test(c))return ''
+  missing.add(c);return '□'
+ }).join('')
+ const width=595.28,height=841.89,margin=63,usable=width-2*margin
+ const ink=rgb(.10,.13,.16),green=rgb(.08,.30,.25),mute=rgb(.34,.38,.42)
+ let page,y
+ function addPage(){
+  page=pdf.addPage([width,height]);y=height-68
+ }
+ function line(s,size=12,align='left',color=ink){
+  if(y<66)addPage()
+  const w=font.widthOfTextAtSize(s,size)
+  const x=align==='center'?(width-w)/2:align==='right'?width-margin-w:margin
+  if(s)page.drawText(s,{font,size,x,y,color})
+  y-=size*1.57
+ }
+ function block(str,size=12,align='left',color=ink,available=usable){
+  let buf=''
+  for(let word of safe(str).split(/\s+/u)){
+   let next=buf?buf+' '+word:word
+   if(font.widthOfTextAtSize(next,size)>available){
+    if(buf)line(buf,size,align,color)
+    buf=''
+    for(const ch of word){
+     if(font.widthOfTextAtSize(buf+ch,size)>available){line(buf,size,align,color);buf=''}
+     buf+=ch
+    }
+   }else buf=next
+  }
+  if(buf)line(buf,size,align,color)
+  else y-=9
+ }
+ if(text){
+  addPage()
+  let header=true
+  for(const raw of text.split(/\r?\n/)){
+   const s=raw.trim()
+   if(header && /^Кім(ге|нен)\s*:/i.test(s)){
+    block(s,11.5,'right',ink,usable*.8);continue
+   }
+   if(s&&header&&s.length<102){
+    header=false;y-=18;block(s,15,'center',green);y-=10;continue
+   }
+   if(s)header=false
+   if(/^(күні|қолы)\s*:/i.test(s)&&y<102)addPage()
+   block(s)
+  }
+ }
+ for(const pic of pics){
+  const im=await pdf.embedJpg(await pic.jpeg.arrayBuffer())
+  addPage()
+  const angle=pic.rotation,flip=angle%180!==0
+  const factor=Math.min((width-42)/(flip?im.height:im.width),(height-84)/(flip?im.width:im.height))
+  const w=im.width*factor,h=im.height*factor
+  const left=(width-(flip?h:w))/2,bottom=48+(height-84-(flip?w:h))/2
+  const offsets={0:[0,0],90:[0,w],180:[w,h],270:[h,0]}
+  const [dx,dy]=offsets[angle]
+  page.drawImage(im,{x:left+dx,y:bottom+dy,width:w,height:h,rotate:degrees(-angle)})
+ }
+ if(refs.length){
+  addPage()
+  block('Құқықтық анықтама',17,'left',green);y-=8
+  block('Төмендегі дереккөздер жағдайды тексеруге арналған. Нақты баптың қолданылуы оқиғаның мән-жайына байланысты.',11,'left',mute);y-=16
+  for(const ref of refs){
+   if(y<145)addPage()
+   block(ref.label.replace(/^\[\d+\]\s*/,''),12)
+   if(/^https:\/\/(?:old\.)?adilet\.zan\.kz\//.test(ref.url))block(ref.url,9,'left',green)
+   y-=13
+  }
+ }
+ const pages=pdf.getPages()
+ if(!pages.length)throw Error('empty')
+ pages.forEach((p,i)=>{
+  const label=(i+1)+' / '+pages.length
+  p.drawLine({start:{x:margin,y:43},end:{x:width-margin,y:43},thickness:.5,color:rgb(.79,.82,.81)})
+  p.drawText(label,{x:width-margin-font.widthOfTextAtSize(label,9),y:26,size:9,font,color:mute})
+ })
+ const bytes=await pdf.save()
+ const name='Aryz-'+new Date().toISOString().slice(0,19).replace(/[-:]/g,'').replace('T','-')+'.pdf'
+ return {file:new File([bytes],name,{type:'application/pdf'}),count:pages.length,missing:[...missing]}
+}
+
+
+const targetPhone='77072155664',phoneLabel='+7 707 215 56 64'
+const commonForm='Кімге: [мекеме немесе алушы]\nКімнен: [аты-жөніңіз, қауіпсіз байланыс тәсілі]\n\nАрыз\n[Қашан, қай жерде, не болғанын және қандай зиян келгенін ретімен жазыңыз.]\n\n[Қандай шара қабылдауды сұрайсыз?]\n\nҚосымша: [қоса берілетін дәлелдер]\nКүні: [күнін жазыңыз]\nҚолы: __________________'
+function personalForm(story){return story?.trim()?commonForm.replace(/\[Қашан[^\]]+\]/,()=>story.trim()):commonForm}
+let lastSources=[],savedDraftTopic=null
+const helpPhoto='Арызды анық түсіріңіз. Парақтың төрт бұрышы түгел көрінсін. Бір фото бір PDF беті болады.'
+function exportLink(blob,filename){
+ const link=document.createElement('a');link.download=filename;link.href=URL.createObjectURL(blob)
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+function splitHeader(text){
+ const rows=text.trim().split(/\r?\n/),head=[]
+ for(const heading of ['Кімге','Кімнен']){
+  const row=rows[0]?.trim()||''
+  if(row.startsWith(heading+':')||/^\[[^\]]+\]$/.test(row))head.push(rows.shift().trim().replace(/^Кім(?:ге|нен):\s*/,''))
+  else head.push('')
+ }
+ return [...head,rows.join('\n').trim()]
+}
+function edit(text,r=null,refs=[],hand=false,back=null){
+ dialog('Арызды дайындау')
+ const root=put(content,'section','','application')
+ const preview=put(content,'section','','delivery')
+ preview.hidden=true
+ const urls=new Set(),pics=[]
+ function resource(blob){let u=URL.createObjectURL(blob);urls.add(u);return u}
+ function drop(url){URL.revokeObjectURL(url);urls.delete(url)}
+ let alive=true,working=false
+ const dispose=()=>{alive=false;urls.forEach(drop);pics.length=0;modalBox.removeEventListener('close',dispose);root.remove();preview.remove()}
+ modalBox.addEventListener('close',dispose)
+ if(back)btn(root,'‹  Үлгілерге қайту',()=>{dispose();back()}).className='subtle'
+ const switcher=put(root,'div','','tabs')
+ const electronic=btn(switcher,'Электронды толтыру',()=>choose(false))
+ const photo=btn(switcher,'Қолмен жазылған арыз',()=>choose(true))
+ put(root,'p','PDF осы құрылғыда жасалады. Мекемеге автоматты түрде жіберілмейді.','note')
+ const typed=put(root,'div','','typed')
+ const [to,from,rest]=splitHeader(text||commonForm)
+ function field(parent,label,value,tag,placeholder,id){
+  const el=put(parent,'label',label,'field'),f=put(el,tag,'')
+  f.id=id;f.value=value;f.placeholder=placeholder
+  f.autocomplete='off';f.spellcheck=false;f.setAttribute('aria-label',label)
+  return f
+ }
+ const pair=put(typed,'div','','pair')
+ const receiver=field(pair,'Кімге',to.startsWith('[')&&to.endsWith(']')?'':to,'input',to||'Мекеме атауы','recipient')
+ const person=field(pair,'Кімнен',from.startsWith('[')&&from.endsWith(']')?'':from,'input','Аты-жөніңіз, байланыс нөмірі','applicant')
+ const area=field(typed,'Арыз мәтіні',rest,'textarea','Оқиға мен өтінішіңізді жазыңыз','applicationText')
+ const summary=put(typed,'div','','note')
+ function mark(){
+  const n=(area.value.match(/\[[^\]\n]+\]/g)||[]).length
+  summary.textContent=n?'Жақшадағы '+n+' орынды толтырыңыз. Артық жолдарды өшіріңіз.':'Күнін, талаптарыңызды және қосымшалар тізімін тексеріңіз.'
+ }
+ mark();area.oninput=mark
+ const value=()=>['Кімге: '+(receiver.value.trim()||'________________'),'Кімнен: '+(person.value.trim()||'________________'),'',area.value.trim()].join('\n')
+ const other=put(typed,'div','','extras')
+ btn(other,'TXT жүктеу',()=>exportLink(new Blob(['\ufeff',value()],{type:'text/plain;charset=utf-8'}),'Qylmys-otinish.txt'))
+ const copy=btn(other,'Көшіру',async()=>{try{await navigator.clipboard.writeText(value());copy.textContent='Көшірілді'}catch{area.select();copy.textContent='Мәтін белгіленді'}})
+ btn(other,'Басып шығару',()=>{let pres=put(body,'div',value(),'print');try{window.print()}finally{pres.remove()}})
+ const example=put(root,'details','','example')
+ put(example,'summary','Қолмен жазуға арналған үлгі')
+ put(example,'div',text||commonForm,'sample')
+ const photoTitle=put(root,'h3','')
+ const guidance=put(root,'p','','note')
+ const tray=put(root,'div','','pages')
+ const add=put(root,'div','','attachRow')
+ const message=put(root,'p','','warning');message.setAttribute('role','status')
+ 
+ function picker(title,camera){
+  const el=put(add,'input','');el.type='file';el.hidden=true
+  el.accept='image/jpeg,image/png,image/webp,image/heic,image/heif'
+  if(camera)el.setAttribute('capture','environment');else el.multiple=true
+  btn(add,title,()=>el.click())
+  el.onchange=async()=>{
+   const files=[...el.files];el.value=''
+   if(!files.length||working)return
+   if(files.length+pics.length>8){message.textContent='Бір PDF-ке ең көбі 8 сурет қосуға болады.';return}
+   busy(true);message.textContent='Суреттер дайындалып жатыр…'
+   const failed=[]
+   for(const file of files){
+    if(!alive)break
+    try{
+     if(file.size>15*1024*1024||!/\.(?:jpe?g|png|webp|heic|heif)$/i.test(file.name)&&!/^image\/(?:jpeg|png|webp|heic|heif)$/i.test(file.type))throw Error()
+     const img=await readPicture(file)
+     if(alive)pics.push({...img,url:resource(img.jpeg)})
+    }catch{failed.push(file.name)}
+   }
+   message.textContent=failed.length?'Оқылмады — '+failed.join(', ')+'. 15 МБ-қа дейінгі JPEG, PNG не WebP таңдаңыз.':''
+   busy(false);renderPages()
+  }
+ }
+ picker('Фото тіркеу',false)
+ if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)picker('Камерамен түсіру',true);else add.style.gridTemplateColumns='1fr'
+ function renderPages(){
+  tray.replaceChildren()
+  pics.forEach((pic,i)=>{
+   const item=put(tray,'article','','sheet')
+   const img=put(item,'img','')
+   img.src=pic.url;img.alt='Фотосурет '+(i+1);img.style.transform='rotate('+pic.rotation+'deg)'
+   const actions=put(item,'div','')
+   put(actions,'strong',(i+1)+'-фото')
+   function click(label,act){const b=btn(actions,label,()=>{if(!working){act();renderPages()}});b.setAttribute('aria-label',(i+1)+'-фото · '+label)}
+   click('Бұру',()=>pic.rotation=(pic.rotation+90)%360)
+   if(i)click('↑',()=>pics.splice(i-1,0,...pics.splice(i,1)))
+   if(i+1<pics.length)click('↓',()=>pics.splice(i+1,0,...pics.splice(i,1)))
+   click('Өшіру',()=>{drop(pic.url);pics.splice(i,1)})
+  })
+ }
+ const matched=refs.filter(x=>x?.label&&x?.url&&/^https:\/\/(?:old\.)?adilet\.zan\.kz\//.test(x.url))
+ const options=matched.length?matched:(r?.refs||[]).filter(x=>/^https:\/\/(?:old\.)?adilet\.zan\.kz\//.test(x.url))
+ let checks=[]
+ if(options.length){
+  const legal=put(root,'details','','legal')
+  const cap=put(legal,'summary','')
+  put(legal,'p','Таңдалған баптар мен ресми дереккөздер PDF соңына бөлек анықтама болып қосылады. Олардың оқиғаңызға қатысын тексеріңіз.','note')
+  function label(){cap.textContent='Құқықтық анықтама · '+checks.filter(c=>c.checked).length+' дереккөз таңдалды'}
+  for(const x of options){
+   const row=put(legal,'label','','check')
+   const c=put(row,'input','');c.type='checkbox';c.checked=!!matched.length;c.onchange=label;checks.push(c)
+   put(row,'span',x.label.replace(/^\[\d+\]\s*/,''));anchor(legal,{url:x.url,label:'Ресми мәтін'})
+  }
+  label()
+ }
+ const make=btn(root,'PDF дайындау',create,'file');make.className='primary';make.id='makePDF'
+ put(root,'div','Келесі қадамда PDF-ті қарап, жүктей аласыз немесе WhatsApp арқылы жібере аласыз.','note')
+ if(r){const more=put(root,'details','','more');put(more,'summary','Қалай толтырамын және қайда тапсырамын?');guidelines(more,r)}
+ function choose(usePhoto){
+  hand=usePhoto;typed.hidden=hand;example.hidden=!hand
+  electronic.setAttribute('aria-pressed',String(!hand));photo.setAttribute('aria-pressed',String(hand))
+  photoTitle.textContent=hand?'Арыз парақтарын тіркеңіз':'Қосымша фотолар'
+  guidance.textContent=(hand?helpPhoto:'Қажет болса, дәлелдердің көшірмелерін тіркеңіз. Олар арыздан кейін қосылады.')+' Ең көбі 8 фото. Жеке бейне мен құпия суреттерді қоспаңыз.'
+  make.textContent=hand?'Фотодан PDF жасау':'PDF дайындау'
+ }
+ choose(hand)
+ function busy(flag){working=flag;root.querySelectorAll('button,textarea,input').forEach(b=>b.disabled=flag)}
+ async function create(){
+  if(working)return
+  const fail=msg=>{message.textContent=msg;message.scrollIntoView({block:'center'})}
+  if(hand&&!pics.length)return fail('Алдымен қолмен жазылған арыздың фотосын тіркеңіз.')
+  if(!hand&&!area.value.trim())return fail('Арыз мәтінін толтырыңыз.')
+  if(!hand&&value().length>55000)return fail('Мәтінді 55 000 таңбаға дейін қысқартыңыз.')
+  const incomplete=!hand&&(!receiver.value.trim()||!person.value.trim()||/\[[^\]\n]+\]/.test(value()))
+  message.textContent='PDF дайындалып жатыр…';busy(true)
+  try{
+   const result=await makeApplicationPDF(hand?'':value(),pics,options.filter((_,i)=>checks[i].checked))
+   if(!alive)return
+   if(result.missing.length)return fail('Қаріп мына таңбаларды қолдамайды. Оларды сөзбен алмастырыңыз немесе скриншот қосыңыз — '+result.missing.slice(0,12).join(' '))
+   message.textContent=''
+   root.hidden=true;preview.hidden=false;preview.replaceChildren()
+   const url=resource(result.file)
+   function goBack(){
+    drop(url);preview.replaceChildren();root.hidden=false;preview.hidden=true
+    $('#dtitle').textContent='Арызды дайындау';modalBox.scrollTop=0
+   }
+   deliveryPanel(preview,result,url,incomplete,goBack)
+   $('#dtitle').textContent='PDF дайын';modalBox.scrollTop=0
+  }catch(err){fail('PDF жасау мүмкін болмады. Интернет байланысын тексеріп, қайта көріңіз. Жазғаныңыз осы бетте сақталды.')}
+  finally{busy(false)}
+ }
+}
+
+
+function deliveryPanel(container,{file,count},url,incomplete,goBack){
+ const doc=put(container,'div','','ready')
+ let info=put(doc,'div','')
+ put(info,'strong',file.name)
+ put(info,'div',count+' бет · '+(file.size/1048576).toFixed(2)+' МБ','note')
+ const open=put(doc,'a','PDF қарау');open.href=url;open.target='_blank';open.rel='noopener'
+ const download=()=>{const a=document.createElement('a');a.download=file.name;a.href=url;a.click()}
+ btn(container,'PDF жүктеу',download)
+ btn(container,'Өңдеуге қайту',goBack)
+ if(incomplete)put(container,'p','Аты-жөн, алушы немесе жақшадағы кей жерлер әлі бос. Үлгіні жүктеуге болады. Жіберер алдында толықтырыңыз.','warning')
+ put(container,'h3','Арызды WhatsApp арқылы жіберу')
+ const recipient=put(container,'div','','contact')
+ put(recipient,'strong',phoneLabel)
+ const copyPhone=btn(recipient,'Нөмірді көшіру',async()=>{
+  try{await navigator.clipboard.writeText('+'+targetPhone);copyPhone.textContent='Көшірілді'}
+  catch{copyPhone.textContent='+'+targetPhone}
+ })
+ put(container,'p','Бұл жеке WhatsApp нөмірі. Мұнда жіберу полицияға немесе басқа мемлекеттік органға арыз тапсыру болып саналмайды.','note')
+ let canShare=false
+ try{canShare=!!navigator.share&&!!navigator.canShare?.({files:[file]})}catch{}
+ const box=put(container,'label','','check approval')
+ const agree=put(box,'input','');agree.type='checkbox';agree.id='allowSend'
+ put(box,'span','PDF пен алушы нөмірін тексердім. Құжатты осы нөмірге жіберуге келісемін.')
+ const actions=put(container,'div','','outbound')
+ const status=put(container,'div','Құжат әзірге жіберілген жоқ.','note')
+ status.setAttribute('role','status')
+ const enable=()=>actions.querySelectorAll('button').forEach(b=>b.disabled=!agree.checked)
+ agree.onchange=enable
+ if(canShare){
+  const share=btn(actions,'PDF-пен бөлісу',async()=>{
+   if(!agree.checked)return
+   try{
+    await navigator.share({files:[file]})
+    status.textContent='Құжаттың жіберілгенін WhatsApp чатынан тексеріңіз.'
+   }catch(err){
+    status.textContent=err.name==='AbortError'?'Бөлісуден бас тарттыңыз.':'Бөлісу ашылмады. PDF-ті жүктеп, төмендегі чатқа тіркеңіз.'
+   }
+  },'send')
+  share.id='sharePDF';share.className='primary'
+  put(actions,'p','Бөлісу мәзірінен WhatsApp таңдаңыз. '+phoneLabel+' нөмірін тауып, «Жіберу» түймесін басыңыз.','note')
+ }
+ const wa=btn(actions,'PDF жүктеп, WhatsApp чатын ашу',()=>{
+  if(!agree.checked)return
+  download()
+  const link=document.createElement('a')
+  link.href='https://wa.me/'+targetPhone
+  link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer'
+  link.click()
+  status.textContent='WhatsApp-та «+» немесе қыстырғышты басып, «Құжат» арқылы '+file.name+' файлын тіркеңіз де, жіберуді растаңыз.'
+ },'send')
+ wa.id='toWhatsApp';if(!canShare)wa.className='primary'
+ put(actions,'p','Чат ашылғанда жүктелген PDF-ті «Құжат» арқылы тіркеп, «Жіберу» түймесін басыңыз. WhatsApp сілтемесі файлды өзі тіркемейді.','note')
+ enable()
+}
+

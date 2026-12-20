@@ -16,3 +16,35 @@ button{transition:background-color .18s,color .18s,transform .18s,filter .18s}
 #editor .count.near,#content .count.near{opacity:1;font-weight:700}
 #editor #question.long,#content #situation.long{height:min(37vh,340px);overflow-y:auto}
 .msg.mine{overflow-wrap:anywhere;max-height:45vh;overflow-y:auto}
+
+.dtop{z-index:4}
+#content .quick,.pair,.tabs,.attachRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#content .quick button,#content .attachRow button,#content .tabs button{margin:0;line-height:1.3;font-size:15px}
+#content .tabs{padding:5px;background:var(--bg);border:1px solid var(--line);border-radius:17px;gap:3px}
+#content .tabs button{border:0;color:var(--muted);padding:11px 6px}
+#content .tabs [aria-pressed=true]{background:var(--a);color:var(--paper);border-radius:12px}
+#content .subtle{border:0;margin:0 0 12px;padding:0;font-size:15px}
+.application .field{display:block;font-size:14px;font-weight:600;min-width:0}
+#content .field input,#content .field textarea{margin:5px 0 12px;font-size:16px;font-weight:400}
+#content .field textarea{min-height:170px;height:30vh;resize:vertical;line-height:1.5}
+#content .extras button,.delivery button,.application .sheet button{font-size:14px;padding:9px 12px}
+#content .example,#content .more,#content .legal{margin:13px 0;background:var(--bg);border-radius:13px;padding:12px 14px;border:1px solid var(--line);font-size:15px}
+.application summary{cursor:pointer;color:var(--a);font-weight:600}
+.application .note,.delivery .note{line-height:1.5;font-size:14px;color:var(--muted);margin:9px 0}
+.application .sheet,.delivery .ready,.delivery .contact{display:flex;gap:12px;align-items:center;margin:10px 0;background:var(--bg);border-radius:14px;padding:12px;font-size:15px;overflow-wrap:anywhere}
+.application .sheet img{width:98px;height:98px;object-fit:contain;flex:none}
+.application .sheet strong{display:block}
+#content .attachRow input[hidden]{display:none}
+#content .check{display:flex;gap:11px;align-items:flex-start;font-size:15px;cursor:pointer;line-height:1.48}
+#content .check input{appearance:auto;width:19px;height:19px;flex:none;padding:0;margin:2px 0 0;accent-color:var(--a)}
+#content .legal a{font-size:14px;margin:3px 0 12px 30px}
+#content .delivery .approval{margin:16px 0}
+#content .ready,#content .contact{justify-content:space-between;flex-wrap:wrap}
+#content .ready .note{margin:3px 0}
+#content .delivery button.primary,#content #makePDF{font-size:16px;padding:14px 12px}
+#content .outbound button{width:100%;margin-right:0}
+#content .outbound button:disabled{cursor:default;transform:none}
+#content .warning{color:var(--gold);font-size:15px;overflow-wrap:anywhere}
+.warning:empty{display:none}
+#content .quick button,#content .attachRow button{background:var(--soft)}
+@media(max-width:520px){.pair{grid-template-columns:1fr;gap:0}#content .quick button{padding:12px 5px;flex-direction:column;font-size:14px}#content .tabs button{font-size:14px}.application .sheet img{width:74px;height:74px}#content .sheet button{padding:7px 8px}.dtop{font-size:17px}}
