@@ -679,7 +679,7 @@ function guidelines(el,r){
  if(!r)return;
  put(el,'h3','Қайда тапсырамын?');put(el,'p',r.where)
  put(el,'h3','Қалай толтырамын?')
- let ol=put(el,'ol','');for(const step of ['Жақшадағы орындарды толтырып, күнін, орнын және оқиғаны ретімен жазыңыз.','Нақты өтінішіңізді көрсетіп, бар дәлелдердің көшірмелерін тіркеңіз.','Қол қойып, тапсырғаныңызды растайтын құжатты сақтаңыз.'])put(ol,'li',step)
+ let ol=put(el,'ol','');for(const step of ['Бос өрістерге күнін, орнын және болған оқиғаны ретімен жазыңыз.','Нақты өтінішіңізді көрсетіп, бар дәлелдердің көшірмелерін тіркеңіз.','Қол қойып, тапсырғаныңызды растайтын құжатты сақтаңыз.'])put(ol,'li',step)
  put(el,'h3','Құқықтық негізді тексеріңіз');put(el,'p',r.reply)
  for(let ref of r.refs)anchor(el,ref)
 }
@@ -744,6 +744,7 @@ editor.onsubmit=async e=>{
  const mine=put(thread,'div',(files.length?'Тіркеме саны — '+files.length+'\n':'')+user,'msg mine');let el=put(thread,'div','','msg');put(el,'div','Qylmys AI','eyetag')
  let result=put(el,'div',files.length?'Тіркемелерді оқып, қатысты баптарды іздеп жатырмын…':'Сұрағыңызға қатысты заң баптарын іздеп жатырмын…')
  input.value='';refreshCount();selected=[];renderFiles();$('#send').disabled=true;$('#paper').disabled=true;(user.length>900?el:mine).scrollIntoView({block:'start'})
+ thread.querySelectorAll('details.caseForm[open]').forEach(box=>box.open=false)
  let response='',summary=''
  try{
   if(['blackmail','threat','safety'].includes(r?.id))put(resultWithReset(result),'p','Қауіп төніп тұрса, қауіпсіз жерге барып, 102 немесе 112 нөміріне хабарласыңыз. '+r.reply)
@@ -938,7 +939,7 @@ function splitHeader(text){
  }
  return [...head,rows.join('\n').trim()]
 }
-function edit(text,r=null,refs=[],hand=false,back=null,areaName=null){
+function edit(text,r=null,refs=[],hand=false,back=null,areaName=null,prepared=null,immediate=false){
  dialog('Арыз толтыру')
  const root=put(content,'section','','application')
  const preview=put(content,'section','','delivery')
@@ -947,7 +948,7 @@ function edit(text,r=null,refs=[],hand=false,back=null,areaName=null){
  function resource(blob){let u=URL.createObjectURL(blob);urls.add(u);return u}
  function drop(url){URL.revokeObjectURL(url);urls.delete(url)}
  let alive=true,working=false
- const dispose=()=>{alive=false;urls.forEach(drop);pics.length=0;modalBox.removeEventListener('close',dispose);root.remove();preview.remove()}
+ const dispose=()=>{alive=false;form.bindIds(false);if(origin?.isConnected){origin.append(form.node);form.refresh()}urls.forEach(drop);pics.length=0;modalBox.removeEventListener('close',dispose);root.remove();preview.remove()}
  modalBox.addEventListener('close',dispose)
  if(back)btn(root,'‹  Үлгілерге қайту',()=>{dispose();back()}).className='subtle'
  const explainMode=formGuide(root,areaName,refs,r,hand)
@@ -956,27 +957,15 @@ function edit(text,r=null,refs=[],hand=false,back=null,areaName=null){
  const photo=btn(switcher,'Қолмен жазылған арыз',()=>choose(true))
  put(root,'p','PDF осы құрылғыда жасалады. Мекемеге автоматты түрде жіберілмейді.','note')
  const typed=put(root,'div','','typed')
- const [to,from,rest]=splitHeader(text||commonForm)
- function field(parent,label,value,tag,placeholder,id){
-  const el=put(parent,'label',label,'field'),f=put(el,tag,'')
-  f.id=id;f.value=value;f.placeholder=placeholder
-  f.autocomplete='off';f.spellcheck=false;f.setAttribute('aria-label',label)
-  return f
- }
- const pair=put(typed,'div','','pair')
- const receiver=field(pair,'Кімге',to.startsWith('[')&&to.endsWith(']')?'':to,'input',to||'Мекеме атауы','recipient')
- const person=field(pair,'Кімнен',from.startsWith('[')&&from.endsWith(']')?'':from,'input','Аты-жөніңіз, байланыс нөмірі','applicant')
- const area=field(typed,'Арыз мәтіні',rest,'textarea','Оқиға мен өтінішіңізді жазыңыз','applicationText')
- const summary=put(typed,'div','','note')
- function mark(){
-  const n=(area.value.match(/\[[^\]\n]+\]/g)||[]).length
-  summary.textContent=n?'Жақшадағы '+n+' орынды толтырыңыз. Артық жолдарды өшіріңіз.':'Күнін, талаптарыңызды және қосымшалар тізімін тексеріңіз.'
- }
- mark();area.oninput=mark
- const value=()=>['Кімге: '+(receiver.value.trim()||'________________'),'Кімнен: '+(person.value.trim()||'________________'),'',area.value.trim()].join('\n')
+ const form=prepared||smartDocument(text,r)
+ const origin=form.node.parentElement
+ const value=form.value
+ typed.append(form.node)
+ form.bindIds(true)
+ form.refresh()
  const other=put(typed,'div','','extras')
  btn(other,'TXT жүктеу',()=>exportLink(new Blob(['\ufeff',value()],{type:'text/plain;charset=utf-8'}),'Qylmys-otinish.txt'))
- const copy=btn(other,'Көшіру',async()=>{try{await navigator.clipboard.writeText(value());copy.textContent='Көшірілді'}catch{area.select();copy.textContent='Мәтін белгіленді'}})
+ const copy=btn(other,'Көшіру',async()=>{try{await navigator.clipboard.writeText(value());copy.textContent='Көшірілді'}catch{form.preview.parentElement.open=true;const range=document.createRange();range.selectNodeContents(form.preview);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Мәтін белгіленді'}})
  btn(other,'Басып шығару',()=>{let pres=put(body,'div',value(),'print');try{window.print()}finally{pres.remove()}})
  const example=put(root,'details','','example')
  put(example,'summary','Қолмен жазуға арналған үлгі')
@@ -1050,17 +1039,18 @@ function edit(text,r=null,refs=[],hand=false,back=null,areaName=null){
   electronic.setAttribute('aria-pressed',String(!hand));photo.setAttribute('aria-pressed',String(hand))
   photoTitle.textContent=hand?'Арыз парақтарын тіркеңіз':'Қосымша фотолар'
   guidance.textContent=(hand?helpPhoto:'Қажет болса, дәлелдердің көшірмелерін тіркеңіз. Олар арыздан кейін қосылады.')+' Ең көбі 8 фото. Жеке бейне мен құпия суреттерді қоспаңыз.'
-  make.textContent=hand?'Фотодан PDF жасау':'PDF дайындау'
+  make.textContent=hand?'Фотодан PDF жасап, жіберуге өту':'PDF жасап, жіберуге өту'
  }
  choose(hand)
+ if(immediate&&!hand)create()
  function busy(flag){working=flag;root.querySelectorAll('button,textarea,input').forEach(b=>b.disabled=flag)}
  async function create(){
   if(working)return
   const fail=msg=>{message.textContent=msg;message.scrollIntoView({block:'center'})}
   if(hand&&!pics.length)return fail('Алдымен қолмен жазылған арыздың фотосын тіркеңіз.')
-  if(!hand&&!area.value.trim())return fail('Арыз мәтінін толтырыңыз.')
+  if(!hand&&!form.current().trim())return fail('Арыз мәтінін толтырыңыз.')
   if(!hand&&value().length>55000)return fail('Мәтінді 55 000 таңбаға дейін қысқартыңыз.')
-  const incomplete=!hand&&(!receiver.value.trim()||!person.value.trim()||/\[[^\]\n]+\]/.test(value()))
+  const incomplete=!hand&&form.incomplete()
   message.textContent='PDF дайындалып жатыр…';busy(true)
   try{
    const result=await makeApplicationPDF(hand?'':value(),pics,options.filter((_,i)=>checks[i].checked))
@@ -1090,7 +1080,7 @@ function deliveryPanel(container,{file,count},url,incomplete,goBack){
  const download=()=>{const a=document.createElement('a');a.download=file.name;a.href=url;a.click()}
  btn(container,'PDF жүктеу',download)
  btn(container,'Өңдеуге қайту',goBack)
- if(incomplete)put(container,'p','Аты-жөн, алушы немесе жақшадағы кей жерлер әлі бос. Үлгіні жүктеуге болады. Жіберер алдында толықтырыңыз.','warning')
+ if(incomplete)put(container,'p','Кейбір өрістер бос қалды. Үлгіні жүктеуге болады. Жіберер алдында «Өңдеуге қайту» арқылы деректерді толықтырыңыз.','warning')
  put(container,'h3','Арызды WhatsApp арқылы жіберу')
  const recipient=put(container,'div','','contact')
  put(recipient,'strong',phoneLabel)
@@ -1168,10 +1158,9 @@ function areaBadge(el,label){
 function contextForm(story,r){
  if(!story?.trim()||story.startsWith('Тіркемелерді қарап,')||story.startsWith('Соңғы жағдайға сәйкес'))return r?.draft||commonForm
  if(!r?.draft)return personalForm(story)
- const [to,from,rest]=splitHeader(r.draft)
- const type=rest.split('\n')[0].trim()
- const body=personalForm(story).split('\n').slice(4).join('\n')
- return [to,from,'',type||'Арыз',body].join('\n')
+ // Keep each topic's own form if automatic drafting is unavailable.
+ const platform=story.match(/WhatsApp|Instagram|Telegram|TikTok/i)?.[0]
+ return platform?r.draft.replace('[платформа]',platform):r.draft
 }
 function formGuide(el,label,refs,r,manual){
  const guide=put(el,'section','','formGuide')
@@ -1195,25 +1184,36 @@ function formGuide(el,label,refs,r,manual){
   put(more,'summary','Қайда тапсырамын?');put(more,'p',r.where)
  }
  function explain(byHand){
-  text.textContent=byHand?'Үлгіні ашып, өз деректеріңізді жазыңыз. Күнін қойып, қол қойыңыз. Әр бетті ретімен түсіріп, PDF-ті тексеріңіз.':'Алушыны және өз деректеріңізді көрсетіңіз. Оқиғаның күнін, орнын, өтінішіңізді және дәлелдерді тексеріңіз. Жақшадағы бос жерлерді толтырыңыз.'
+  text.textContent=byHand?'Үлгіні ашып, өз деректеріңізді жазыңыз. Күнін қойып, қол қойыңыз. Әр бетті ретімен түсіріп, PDF-ті тексеріңіз.':'Алушыны және өз деректеріңізді көрсетіңіз. Оқиғаның күнін, орнын, өтінішіңізді және дәлелдерді тексеріңіз. Қажетті өрісті түртіп, деректі енгізіңіз.'
  }
  explain(manual)
  return explain
 }
 function replyAction(el,ctx,asDoc){
- if(asDoc&&ctx.generated){
-  const preview=put(el,'details','','draftPeek')
-  put(preview,'summary','Дайын жобаны оқу')
-  put(preview,'div',ctx.draft,'sample')
- }
- const block=put(el,'div','','caseActions')
- const open=byHand=>edit(ctx.draft,ctx.route,ctx.sources,byHand,null,ctx.area)
- btn(block,'Арыз толтыру',()=>open(false),'file').className='fillCase'
- btn(block,'Қолмен жазылған арыз',()=>open(true),'mobile')
+ const form=smartDocument(ctx.draft,ctx.route)
+ const ready=ctx.generated||ctx.route||asDoc
+ const open=(byHand,immediate=false)=>edit(ctx.draft,ctx.route,ctx.sources,byHand,null,ctx.area,form,immediate)
+ const wrapper=put(el,'details','','caseForm')
+ wrapper.open=!!ready
+ const summary=put(wrapper,'summary','')
+ put(summary,'strong',ready?'Арыз толтыру':'Жалпы арыз үлгісі')
+ put(summary,'span',ready?(names[ctx.route?.id]||form.title):'Қажет болса, толтырыңыз')
+ const host=put(wrapper,'div','','inlineDocument')
+ host.append(form.node)
+ wrapper.ontoggle=()=>{if(wrapper.open)form.refresh()}
+ requestAnimationFrame(form.refresh)
+ const actions=put(wrapper,'div','','caseActions')
+ btn(actions,'PDF жасап, жіберуге өту',()=>open(false,true),'send').className='fillCase sendCase'
+ btn(actions,'Фотолар мен баптарды қосу',()=>open(false),'file').className='expandCase'
+ btn(actions,'Қолмен жазылған арыз',()=>open(true),'mobile')
+ put(wrapper,'div','PDF-ті өзіңіз тексеріп, WhatsApp арқылы жіберуді растайсыз.','note')
+
 }
 function answerBody(el,d,r,asDoc){
+ const inferred=topicsByArea[r?.id]
+ if((d.area==='uncertain'&&!d.draft)||(d.area&&inferred&&areaNames[d.area]&&d.area!==inferred&&!['mixed','uncertain'].includes(inferred)&&!['mixed','uncertain'].includes(d.area)))r=null
  const area=areaFor(d.area,r)
- const uncertain=d.area==='uncertain'
+ const uncertain=d.area==='uncertain'&&!d.draft
  const ctx={draft:d.draft||contextForm(lastStory,uncertain?null:r),route:uncertain?null:r,
   sources:d.sources||[],area,generated:!!d.draft}
  areaBadge(el,area)
@@ -1246,5 +1246,155 @@ function fallbackCase(el,r,reason,refs,story=lastStory){
   visibleRoutes().forEach(t=>btn(options,t.title,()=>{el.replaceChildren();fallbackCase(el,t,'Дайын түсіндірме',[],story)}))
  }
  return r?r.reply+' '+r.ask:''
+}
+
+
+// Only explicit blanks are inputs. Surrounding words never become editable.
+function smartDocument(text,r){
+ const node=document.createElement('div')
+ node.className='smartPaper'
+ const [to,from,original]=splitHeader(text||commonForm)
+ const strip=s=>s.replace(/[\[\]]/g,'').trim()
+ const fields=[],parts=[]
+ function header(parent,label,role,hint,prefill=''){
+  const wrapper=put(parent,'label','','identity')
+  put(wrapper,'strong',label)
+  const input=put(wrapper,'input','')
+  input.dataset.key=role;input.placeholder=hint;input.autocomplete='off'
+  input.setAttribute('aria-label',label);input.value=prefill
+  if(role==='contact')input.type='tel'
+  return input
+ }
+ const identity=put(node,'div','','identityGrid')
+ const receiver=header(identity,'Кімге','recipient',strip(to)||'Мекеменің атауы',to.includes('[')?'':to)
+ const person=header(identity,'Кімнен','applicant','Аты-жөніңіз',from.includes('[')?'':from)
+ const phone=header(identity,'Байланыс нөмірі','contact','+7 ___ ___ __ __')
+ const baseBody=original.trim().replace(/\*\*/g,'')
+ const rows=baseBody.split(/\r?\n/)
+ let title=rows.shift()||'Арыз'
+ if(title.length>105||title.includes('[')){rows.unshift(title);title='Арыз'}
+ const heading=put(node,'h3',title,'paperHeading')
+ const hint=put(node,'div','Белгіленген жерлерді түртіп, деректеріңізді енгізіңіз. Дайын сөйлемдер өзгермейді.','paperHint')
+ let bodyText=rows.join('\n').trim()
+ const printTitle=title+'\n\n'
+ const labelPhone='Телефон нөмірі немесе аккаунт'
+ const labels={аккаунт:labelPhone,'нөмірін немесе атын толтырыңыз':labelPhone,'үзінді':'Хабарлама мәтіні','нақты үзінді':'Хабарлама мәтіні','платформа':'Мессенджер атауы','не талап етті немесе талап болған жоқ':'Қойылған талап','расталғаны ғана':'Жарияланды ма?','нақты жазыңыз':'Келісім бердіңіз бе?','қажет болса':'Қажет болса','күнін толтырыңыз':'Оқиға күні','күнін жазыңыз':'Арыз күні','уақыты':'Уақыты','орны':'Оқиға орны'}
+ bodyText=bodyText.replace(/\[(?:Қосымшалар,\s*)?күні,\s*қолы\]\s*$/iu,match=>
+  (match.startsWith('[Қосымшалар')?'Қосымша: [Дәлелдер тізімі]\n':'')+'Күні: [Арыз күні]\nҚолы: __________________')
+ bodyText=bodyText.replace(/(Қолы\s*:\s*)\[[^\]\n]+\]/gi,'$1__________________')
+ bodyText=bodyText.replace(/\[(Күні|күні),\s*(уақыты,\s*)?орны\]/gu,(_,d,t)=>t?'[Оқиға күні] [Уақыты] [Оқиға орны]':'[Оқиға күні] [Оқиға орны]').replace(/\[күні,\s*уақыты\]/giu,'[Оқиға күні] [Уақыты]')
+ bodyText=bodyText.replace(/\[платформа,\s*сілтеме\]/giu,'[Платформа] [Сілтеме]')
+ if(r?.id==='debt'){
+  let n=0
+  bodyText=bodyText.replace(/\[сома\]/gi,()=>++n===1?'[Қарыз сомасы]':'[Қалған сома]').replace('[шарт]','[Қайтару мерзімі мен шарты]')
+ }
+ if(r?.id==='fine')bodyText=bodyText.replace('[құжат түрі, нөмірі мен күні]','[Құжат түрі] [Құжат нөмірі] [Құжат күні]')
+ const notice=put(node,'div','','fixedPaper')
+ const dynamic=[]
+ const blank='____________'
+ function fixed(el,t){el.append(document.createTextNode(t));parts.push(()=>t)}
+ function echo(el){
+  const name=put(el,'button','','personEcho')
+  name.type='button';name.onclick=()=>{person.focus();person.scrollIntoView({block:'center'})}
+  name.setAttribute('aria-label','Кімнен өрісіне аты-жөніңізді енгізу')
+  dynamic.push(()=>name.textContent=person.value.trim()||'Аты-жөніңіз')
+  parts.push(()=>person.value.trim()||blank)
+ }
+ function addSlot(el,raw,prefix,seq){
+  raw=raw.trim()
+  const key=raw.toLocaleLowerCase('kk')
+  if(/^(?:сіздің )?аты[- ]?жөн(ім|іңіз|ін|і)?(ді|ді жазыңыз|ді толтырыңыз)?$/.test(key)){echo(el);return}
+  if(/^(?:қол|қолы|қолтаңба|қолыңыз)$/.test(key)){fixed(el,'__________________');return}
+  let label=labels[key]||raw.replace(/(?:ді|ды|ін|ын)?\s+толтырыңыз[.]?$/i,'').trim()
+  if(/^күні\s*:\s*$/i.test(prefix.trim())||/^арыз(дың)? күні/i.test(key))label='Арыз күні'
+  else if(/^(күні|күн|күнін|датасы|оқиға күні)$/i.test(key))label='Оқиға күні'
+  else if(/^(?:толтырыңыз|жазыңыз|___+|\.{2,}|көрсетіңіз|бос орын)$/i.test(key)){
+   if(/жылғы\s*$/.test(el.dataset.tail||''))label='Жылы'
+   else if(/(?:телефон|аккаунт|нөмір)/i.test(prefix))label=labelPhone
+   else if(/күн|дата/i.test(prefix))label='Күні'
+   else label=prefix.trim().match(/([^:.,]{2,31}):\s*$/u)?.[1]?.trim()||'Мәлімет '+seq
+  }
+  if(/телефон.+аккаунт|аккаунт.+телефон/i.test(raw))label=labelPhone
+  label=label.charAt(0).toLocaleUpperCase('kk')+label.slice(1)
+  const long=label.length>22||/мәтіні|жағдай|жазыңыз|талап ет|мән-жай|сипатта|әрекет|үзінді|өтінішті|нәтиже|тізімі|қосымша|қандай шара|оқиға туралы/i.test(label)
+  const cell=put(el,'label','',long?'inlineBlank tall':'inlineBlank')
+  const caption=put(cell,'span',label)
+  const input=put(cell,long?'textarea':'input','')
+  input.placeholder=label
+  input.setAttribute('aria-label',label)
+  input.autocomplete='off'
+  input.spellcheck=false
+  input.dataset.key='part-'+seq
+  input.dataset.prompt=label
+  if(long)input.rows=Math.max(2,Math.ceil(label.length/25))
+  else cell.style.setProperty('--slot',Math.min(39,Math.max(11,label.length*1.05+3))+'ch')
+  if(/сомасы|теңге|^сома$/.test(label.toLowerCase()))input.inputMode='decimal'
+  if(/(?:оқиға күні|арыз күні|құжат күні|төлем күні|^күні$)/i.test(label)&&!long){
+   input.type='date';cell.classList.add('dateCell')
+  }else if(/^уақыты$/i.test(label)){input.type='time';cell.classList.add('dateCell')}
+  if(label==='Арыз күні'&&input.type==='date'){
+   const now=new Date()
+   input.value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+  }
+  const formatted=()=>input.type==='date'&&input.value?input.value.split('-').reverse().join('.'):(input.value.trim()||blank)
+  parts.push(formatted)
+  fields.push(input)
+  const update=()=>{
+   cell.classList.toggle('filled',!!input.value.trim())
+   if(long&&input.offsetWidth){input.style.height='auto';input.style.height=Math.min(360,Math.max(66,input.scrollHeight+3))+'px'}
+  }
+  input.addEventListener('input',update);dynamic.push(update)
+ }
+ let sequence=0
+ if(['blackmail','threat','privacy'].includes(r?.id)&&!/^Мен[, ]/i.test(bodyText)){
+  const intro=put(notice,'p','')
+  fixed(intro,'Мен, ');echo(intro);fixed(intro,', мына жағдайды хабарлаймын.\n\n')
+ }
+ const lines=bodyText.split(/\r?\n/)
+ for(const [idx,line] of lines.entries()){
+  const row=put(notice,'p','')
+  let start=0
+  for(const hit of line.matchAll(/\[([^\]\n]{1,230})\]/gu)){
+   const before=line.slice(start,hit.index)
+   fixed(row,before)
+   row.dataset.tail=line.slice(hit.index+hit[0].length,hit.index+hit[0].length+7)
+   addSlot(row,hit[1],before,++sequence)
+   start=hit.index+hit[0].length
+  }
+  fixed(row,line.slice(start)+(idx===lines.length-1?'':'\n'))
+ }
+ const generated=()=>printTitle+parts.map(get=>get()).join('')
+ const controls=put(node,'div','','paperExtras')
+ const toggle=btn(controls,'Мәтінді өзім түзетемін',()=>switchMode(!custom))
+ toggle.className='changeText'
+ const extra=put(node,'textarea','','customText')
+ extra.setAttribute('aria-label','Арыз мәтінін өзіңіз түзетіңіз');extra.autocomplete='off';extra.hidden=true
+ let custom=false,customStarted=false
+ const current=()=>custom?extra.value.trim():generated()
+ const value=()=>['Кімге: '+(receiver.value.trim()||blank),'Кімнен: '+(person.value.trim()||blank)+(phone.value.trim()?', '+phone.value.trim():''),'',current()].join('\n')
+ function switchMode(on){
+  if(on&&!customStarted){extra.value=generated();customStarted=true}
+  custom=on;notice.hidden=heading.hidden=on;extra.hidden=!on
+  toggle.textContent=on?'Дайын өрістерге оралу':'Мәтінді өзім түзетемін'
+  hint.textContent=on?'Мәтіннің жеке көшірмесін өңдеп отырсыз. Бастапқы үлгі мен енгізген деректеріңіз сақталады.':'Белгіленген жерлерді түртіп, деректеріңізді енгізіңіз. Дайын сөйлемдер өзгермейді.'
+  refresh()
+ }
+ const summary=put(node,'div','','note fillStatus')
+ const review=put(node,'details','','reviewPaper')
+ put(review,'summary','Толтырылған арызды көру')
+ const preview=put(review,'div','','assembled')
+ const missing=()=>[receiver,person,...(custom?[]:fields)].filter(f=>!f.value.trim())
+ function refresh(){
+  dynamic.forEach(fn=>fn())
+  const n=missing().length
+  summary.textContent=n?'Бос өріс саны — '+n+'. Қажетті деректерді тексеріңіз.':'Арызды қарап, енгізген деректеріңізді тексеріңіз.'
+  preview.textContent=value()
+ }
+ node.addEventListener('input',refresh);refresh()
+ function bindIds(active){
+  for(const el of [receiver,person,phone]){if(active)el.id=el.dataset.key;else el.removeAttribute('id')}
+  if(active)extra.id='applicationText';else extra.removeAttribute('id')
+ }
+ return {node,value,refresh,bindIds,title,current,preview,incomplete:()=>missing().length>0}
 }
 

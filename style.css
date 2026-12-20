@@ -76,3 +76,52 @@ button{transition:background-color .18s,color .18s,transform .18s,filter .18s}
 .formGuide .stepsTip{font-size:14px;color:var(--muted);margin:10px 0}
 .formGuide .stepsTip strong{display:block;font-size:15px;color:var(--fg);margin-bottom:3px}
 @media(max-width:570px){.privacyBox{font-size:13px;padding:10px;gap:6px;line-height:1.4}.privacyBox>div>div{font-size:12px}.privacyBox i{width:16px;min-width:16px}.msg .caseActions button{flex:1 0 100%;max-width:100%}.areaBadge{gap:4px 8px}}
+
+.msg .caseForm{border:1px solid var(--line);border-radius:20px;padding:0 20px 15px;background:var(--paper);margin:20px 0}
+.msg .caseForm>summary{padding:16px 0 0;color:var(--a);font-size:18px;cursor:pointer;overflow-wrap:anywhere}
+.msg .caseForm[open]>summary{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.msg .caseForm>summary span{font-size:13px;font-weight:500;color:var(--muted);margin-left:14px}
+.msg .caseForm>summary strong{display:inline}
+.smartPaper{color:var(--fg);padding-top:14px;font-size:16px;line-height:1.65;min-width:0}
+.smartPaper .identityGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.smartPaper .identity:first-child{grid-column:1/-1}
+.smartPaper .identity{min-width:0;display:block}
+.smartPaper .identity strong{font-size:14px;display:block}
+:is(#content,.msg) .smartPaper .identity input{display:block;width:100%;font-size:16px;border-radius:12px;padding:11px 12px;margin:4px 0 0;color:var(--fg);background:var(--bg);border:1px solid var(--line)}
+.smartPaper .identity input::placeholder{color:var(--muted)}
+:is(#content,.msg) .smartPaper h3.paperHeading{text-align:center;font-size:21px;line-height:1.3;margin:24px 0 10px}
+.smartPaper .paperHint{font-size:14px;color:var(--muted);line-height:1.45;margin:7px 0 14px}
+.smartPaper .fixedPaper{font-size:16px;line-height:2.25;overflow-wrap:anywhere}
+.smartPaper .fixedPaper p{margin:0 0 6px;white-space:pre-wrap}
+.smartPaper .inlineBlank{display:inline-flex;max-width:100%;width:min(var(--slot,22ch),100%);flex-direction:column;vertical-align:middle;gap:2px;margin:3px 0;line-height:1.25}
+.smartPaper .inlineBlank.tall{width:100%;display:flex;margin:5px 0}
+.smartPaper .inlineBlank span{font-weight:600;color:var(--a);font-size:13px;overflow-wrap:anywhere}
+.smartPaper .inlineBlank:not(.filled):not(.dateCell):not(:focus-within) span{display:none}
+:is(#content,.msg) .smartPaper .inlineBlank :is(textarea,input),:is(#content,.msg) .smartPaper .customText{
+ display:block;width:100%;min-width:0;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-bottom:2px solid var(--a);
+ border-radius:8px;font:normal 16px/1.32 'Segoe UI',Arial,sans-serif;padding:9px 10px;margin:0;resize:vertical;height:auto
+}
+:is(#content,.msg) .smartPaper .inlineBlank :is(textarea,input)::placeholder{color:var(--fg);font-weight:650;opacity:1}
+:is(#content,.msg) .smartPaper .inlineBlank :is(textarea,input):focus{outline:2px solid var(--a);outline-offset:1px;background:var(--paper)}
+:is(#content,.msg) .smartPaper .inlineBlank.filled :is(textarea,input){background:var(--bg)}
+:is(#content,.msg) .smartPaper .customText{min-height:260px}
+:is(#content,.msg) .smartPaper [hidden]{display:none!important}
+:is(#content,.msg) .smartPaper .personEcho{margin:0;display:inline;color:var(--a);background:var(--soft);padding:5px 8px;border-radius:7px;line-height:1.4;font-size:16px;font-weight:650;overflow-wrap:anywhere;text-decoration:underline}
+.smartPaper .reviewPaper{border-radius:12px;background:var(--bg);padding:12px 14px;margin:10px 0}
+.smartPaper .reviewPaper summary{cursor:pointer;font-weight:600;color:var(--a)}
+.smartPaper .assembled{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px;line-height:1.55}
+.smartPaper .fillStatus{font-size:14px;color:var(--muted)}
+:is(#content,.msg) .smartPaper .changeText{padding:8px 0;background:none;border:none;color:var(--a);font-weight:500;text-decoration:underline;font-size:14px}
+.msg .caseForm .sendCase{width:100%}
+.msg .caseForm .caseActions button:not(.sendCase){flex:auto}
+.smartPaper .dateCell{min-width:min(177px,100%)}
+@media(max-width:560px){
+.msg .caseForm{padding:0 13px 12px;border-radius:16px}
+.msg .caseForm>summary span{display:block;margin:3px 0 0 20px}
+.smartPaper .identityGrid{grid-template-columns:1fr;gap:9px}
+.smartPaper .fixedPaper{line-height:2}
+.smartPaper .inlineBlank:not(.tall){width:min(100%,var(--slot,21ch))}
+}
+
+
+.msg .caseForm,.msg .inlineDocument,.msg .smartPaper,.smartPaper .fixedPaper,.smartPaper .identityGrid,#thread,.caseActions{max-width:100%;min-width:0}.smartPaper .identity input::placeholder{font-weight:600}.smartPaper .identity input{min-width:0}.smartPaper .identityGrid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.smartPaper .identityGrid{grid-template-columns:minmax(0,1fr)}}
