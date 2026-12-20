@@ -1153,7 +1153,7 @@ function privacyBox(field){
  const symbol=put(box,'i','');symbol.innerHTML=icon('shield')
  const inner=put(box,'div','')
  put(inner,'strong','Сіздің жағдайыңыз бойынша құпиялылық сақталады.')
- inner.append(' Сайттың басқа келушілері бұл чатты көрмейді. Оқиғаны өз сөзіңізбен толық баяндай аласыз.')
+ inner.append(' Сайттың басқа келушілері бұл чатты көрмейді. Оқиғаны өз сөзіңізбен қысқаша да, толық та баяндай аласыз.')
  field.setAttribute('aria-describedby',box.id+' '+field.id+'Count')
 }
 function areaFor(key,r){
