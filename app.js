@@ -626,7 +626,11 @@ const endpoint='https://islammm--qylmys-kz-public.us-east.modal.run',modalBox=$(
 function put(el,tag,text,cls){let child=document.createElement(tag);child.textContent=text;if(cls)child.className=cls;el.append(child);return child}
 function dialog(t){content.replaceChildren();$('#dtitle').textContent=t;if(!modalBox.open)modalBox.showModal();modalBox.scrollTop=0}
 function resetChat(){controller?.abort();selected=[];lastDraft='';lastTopic='';docTopic='';renderFiles();$('#paper').disabled=false;lastStory='';lastSources=[];savedDraftTopic=null;content.replaceChildren();controller=null;historyList=[];topic='';drafting=false;body.classList.remove('busy','picked');thread.replaceChildren();input.value='';input.placeholder='Не болғанын осында жазыңыз…';$('#send').disabled=false;$('#paper').lastChild.textContent='Арыз жазу';document.querySelectorAll('.tracker span').forEach((e,i)=>e.classList.toggle('on',i===0));window.scrollTo(0,0)}
-function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Тіркемелеріңіз, сұрағыңыз бен алдыңғы екі сұрақ-жауаптың қысқа үзінділері Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Арызды өңдеу терезесіндегі деректер мен қолжазба фотоларынан PDF құрылғыңызда жасалады. Құжатты WhatsApp арқылы жіберуді өзіңіз растайсыз. Бұл жеке нөмір, мемлекеттік органның қабылдау арнасы емес.');put(content,'h3','Жауапты тексеріңіз');put(content,'p','Қорда 2026 жылғы 17 желтоқсандағы 43 құжат бар. Оқиға күніне сай редакцияны «Әділет» жүйесінен тексеріңіз. Жауапта қате болуы мүмкін.')}
+function info(){dialog('Сұрағыңыз қалай өңделеді?');put(content,'p','Тіркемелеріңіз, сұрағыңыз бен алдыңғы екі сұрақ-жауаптың қысқа үзінділері Modal серверінде өңделіп, жауап алу үшін Anthropic қызметіне жіберіледі. Деректер шетелде өңделуі мүмкін. Аты-жөнді, телефон нөмірін, мекенжайды, ЖСН мен құжат нөмірлерін енгізбеңіз.');put(content,'h3','Чат тарихы');put(content,'p','Тіркелу қажет емес. «Жаңа чат» осы беттегі әңгімені тазартады. Қызмет жеткізушілерінің деректі сақтау тәртібі бөлек. Арызды өңдеу терезесіндегі деректер мен қолжазба фотоларынан PDF құрылғыңызда жасалады. Құжатты WhatsApp арқылы жіберуді өзіңіз растайсыз. Бұл жеке нөмір, мемлекеттік органның қабылдау арнасы емес.');put(content,'h3','Жеке өмірді қорғау')
+ put(content,'p','Сайттағы әңгіме басқа келушілерге көрсетілмейді. Талдауға жіберілген файлдардағы жеке деректер автоматты түрде өшірілмейді. Ортақ құрылғы қолдансаңыз, соңында «Жаңа чат» батырмасын басыңыз.')
+ anchor(content,{label:'ҚР Конституциясының 21-бабы',url:'https://old.adilet.zan.kz/kaz/docs/K2600000000#z110'})
+ anchor(content,{label:'Дербес деректер және оларды қорғау туралы заң',url:'https://old.adilet.zan.kz/kaz/docs/Z1300000094'})
+put(content,'h3','Жауапты тексеріңіз');put(content,'p','Қорда 2026 жылғы 17 желтоқсандағы 43 құжат бар. Оқиға күніне сай редакцияны «Әділет» жүйесінен тексеріңіз. Жауапта қате болуы мүмкін.')}
 function anchor(el,item){if(!/^https:\/\/(?:old\.adilet\.zan\.kz|adilet\.zan\.kz|www\.gov\.kz|eotinish\.kz|qamqor\.gov\.kz)\//.test(item?.url||''))return;let a=put(el,'a',item.label);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer'}
 function openLibrary(){dialog('Заң базасы');put(content,'p','43 құжат · 9 677 бап пен тармақ. Дерек күні 17.12.2026. Жеке сот шешімдері мен тарихи редакциялар кірмейді.');let form=put(content,'form',''),q=put(form,'input','');q.placeholder='Мысалы, ҚК 188-бап немесе жалақы';q.maxLength=140;q.required=true;let b=put(form,'button','Бапты іздеу');let out=put(content,'div','')
  function list(){out.replaceChildren();for(let d of sources.filter(d=>(d.act+d.title).toLowerCase().includes(q.value.toLowerCase())))anchor(out,{label:d.title+' ('+d.count+')',url:d.url})}
@@ -1150,14 +1154,6 @@ function privacyBox(field){
  const inner=put(box,'div','')
  put(inner,'strong','Сіздің жағдайыңыз бойынша құпиялылық сақталады.')
  inner.append(' Сайттың басқа келушілері бұл чатты көрмейді. Оқиғаны өз сөзіңізбен толық баяндай аласыз.')
- const text=put(inner,'div','Талдау үшін мәтін мен файлдар Modal және Anthropic қызметтеріне жіберіледі. ')
- const details=put(inner,'details','')
- put(details,'summary','Құпиялылық туралы')
- text.append(details)
- put(details,'p','ҚР Конституциясының 21-бабы жеке өмірге қол сұғылмау құқығын қорғайды. Осы сайтта хат алмасу көпшілікке жарияланбайды. Ортақ құрылғы қолдансаңыз, соңында «Жаңа чат» батырмасын басыңыз.')
- put(details,'p','Сыртқы қызметтер сұрағыңызды, алдыңғы екі сұрақ-жауаптың үзінділерін және тіркелген файлдарды шетелде өңдеуі мүмкін. Олардың деректерді сақтау тәртібі бөлек. Файлдардағы жеке деректер автоматты түрде өшірілмейді. Чатқа аты-жөніңіз бен ЖСН қажет емес. Арызға қажетті мәліметтерді кейін өз құрылғыңызда қоса аласыз.')
- anchor(details,{label:'ҚР Конституциясының 21-бабы',url:'https://old.adilet.zan.kz/kaz/docs/K2600000000#z110'})
- anchor(details,{label:'Дербес деректер және оларды қорғау туралы заң',url:'https://old.adilet.zan.kz/kaz/docs/Z1300000094'})
  field.setAttribute('aria-describedby',box.id+' '+field.id+'Count')
 }
 function areaFor(key,r){
