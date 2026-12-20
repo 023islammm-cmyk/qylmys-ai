@@ -659,7 +659,7 @@ function renderFiles(){
  document.querySelectorAll('.files').forEach(box=>{
   box.replaceChildren()
   selected.forEach((f,i)=>{let b=btn(box,f.name+'  ×',()=>{selected.splice(i,1);renderFiles()});b.title='Тізімнен өшіру';b.setAttribute('aria-label',f.name+' файлын өшіру')})
-  if(selected.length)put(box,'div','Жеке фото мен бейне жібермеңіз. PDF пен сурет бірге 8 бетке дейін. DOCX файлынан тек мәтін оқылады. Мәтіндік файлдар 22 000 таңбаға дейін. Құпия ақпаратты жасырыңыз.','note')
+  if(selected.length)put(box,'div','Жеке фото мен бейне жібермеңіз. PDF пен сурет бірге 8 бетке дейін. DOCX файлынан тек мәтін оқылады. Мәтіндік файлдар 22 000 таңбаға дейін. Файлдар талдау үшін толық жіберіледі.','note')
  })
  input.required=!selected.length
 }
@@ -670,7 +670,7 @@ const editor=$('#editor')
 editor.prepend(filebar(editor))
 editor.ondragover=e=>e.preventDefault()
 editor.ondrop=e=>{e.preventDefault();addFiles([...e.dataTransfer.files])}
-function fileConsent(){return !selected.length||confirm('Құжаттың толық мазмұны талдау үшін Modal мен Anthropic қызметтеріне жіберіледі. Жеке фотоларды тіркемей, жеке деректерді жауып, жіберуге құқығыңыз бар екеніне көз жеткізіңіз. Жібересіз бе?')}
+function fileConsent(){return !selected.length||confirm('Құжаттың толық мазмұны талдау үшін Modal мен Anthropic қызметтеріне жіберіледі. Файлдағы деректер шетелде өңделуі мүмкін. Бұл құжатты талдауға жіберуге келісесіз бе?')}
 function guidelines(el,r){
  if(!r)return;
  put(el,'h3','Қайда тапсырамын?');put(el,'p',r.where)
@@ -694,7 +694,7 @@ function docMode(story=input.value||lastStory||'',kind=''){
  btn(quick,'Қолжазбаны фотоға түсіру',()=>openForm(true),'mobile').id='handForm'
  put(content,'p','Жағдайыңызды жазсаңыз, сәйкес баптар мен арыз үлгісін іздеймін.','note')
  filebar(content)
- let ta=put(content,'textarea','');ta.id='situation';ta.placeholder='Не болды? Мысалы, WhatsApp-та жеке видеомды таратамын деп ақша сұрады.';ta.maxLength=input.maxLength;ta.value=story;ta.setAttribute('aria-label','Жағдайды сипаттаңыз');ta.addEventListener('paste',attachPaste);addCounter(ta);privacyBox(ta)
+ let ta=put(content,'textarea','');ta.id='situation';ta.autocomplete='off';ta.placeholder='Не болды? Мысалы, WhatsApp-та жеке видеомды таратамын деп ақша сұрады.';ta.maxLength=input.maxLength;ta.value=story;ta.setAttribute('aria-label','Жағдайды сипаттаңыз');ta.addEventListener('paste',attachPaste);addCounter(ta);privacyBox(ta)
  let sel=put(content,'select','');sel.setAttribute('aria-label','Үлгі түрі');sel.add(new Option('Жағдайға қарап таңдау',''));for(let d of visibleRoutes())sel.add(new Option(names[d.id],d.id))
  sel.value=kind
  let result=put(content,'div','')
@@ -707,7 +707,7 @@ function docMode(story=input.value||lastStory||'',kind=''){
    input.value=ta.value.trim()||'Соңғы жағдайға сәйкес арыз жазып беріңіз.'
    docTopic=sel.value;drafting=true;modalBox.close();editor.requestSubmit()
   },'file');button.className='primary'
-  put(result,'p','Жеке видеоны жібермеңіз. Деректерді жасырыңыз. Мәтін мен тіркемені Anthropic өңдейді.','note')
+  put(result,'p','Аты-жөніңізді дайын арызға кейін қоса аласыз.','note')
   if(lastDraft)btn(result,'Соңғы жобаны ашу',()=>edit(lastDraft,savedDraftTopic,lastSources))
   if(r){
    put(result,'h3','Ұсынылатын үлгі · '+names[r.id])
@@ -1148,14 +1148,14 @@ function privacyBox(field){
  field.before(box)
  const symbol=put(box,'i','');symbol.innerHTML=icon('shield')
  const inner=put(box,'div','')
- put(inner,'strong','Жеке өміріңіз заңмен қорғалады.')
- inner.append(' Оқиғаны өз сөзіңізбен баяндаңыз. Аты-жөніңізді, ЖСН мен байланыс деректерін жасырыңыз.')
- const text=put(inner,'div','Мәтін мен файлдарды Modal және Anthropic шетелде өңдеуі мүмкін. ')
+ put(inner,'strong','Сіздің жағдайыңыз бойынша құпиялылық сақталады.')
+ inner.append(' Сайттың басқа келушілері бұл чатты көрмейді. Оқиғаны өз сөзіңізбен толық баяндай аласыз.')
+ const text=put(inner,'div','Талдау үшін мәтін мен файлдар Modal және Anthropic қызметтеріне жіберіледі. ')
  const details=put(inner,'details','')
- put(details,'summary','Құпиялық туралы')
+ put(details,'summary','Құпиялылық туралы')
  text.append(details)
- put(details,'p','Сізге қолайлы көлемде жазыңыз. Адамдардың орнына «танысым», «жұмыс беруші» деп көрсетуге болады. Скриншоттағы аттарды, нөмірлерді және мекенжайды жабыңыз. Жеке фото не видео жібермеңіз.')
- put(details,'p','Бұл чатта толық құпиялылыққа кепілдік берілмейді. Талдауға соңғы сұрағыңыз бен алдыңғы екі сұрақ-жауаптан үзінділер беріледі. ЖСН және телефон сияқты деректерді өзіңіз жасырыңыз. Жеке мәліметті арызды өңдегенде құрылғыңызда қоса аласыз.')
+ put(details,'p','ҚР Конституциясының 21-бабы жеке өмірге қол сұғылмау құқығын қорғайды. Осы сайтта хат алмасу көпшілікке жарияланбайды. Ортақ құрылғы қолдансаңыз, соңында «Жаңа чат» батырмасын басыңыз.')
+ put(details,'p','Сыртқы қызметтер сұрағыңызды, алдыңғы екі сұрақ-жауаптың үзінділерін және тіркелген файлдарды шетелде өңдеуі мүмкін. Олардың деректерді сақтау тәртібі бөлек. Файлдардағы жеке деректер автоматты түрде өшірілмейді. Чатқа аты-жөніңіз бен ЖСН қажет емес. Арызға қажетті мәліметтерді кейін өз құрылғыңызда қоса аласыз.')
  anchor(details,{label:'ҚР Конституциясының 21-бабы',url:'https://old.adilet.zan.kz/kaz/docs/K2600000000#z110'})
  anchor(details,{label:'Дербес деректер және оларды қорғау туралы заң',url:'https://old.adilet.zan.kz/kaz/docs/Z1300000094'})
  field.setAttribute('aria-describedby',box.id+' '+field.id+'Count')
