@@ -23,7 +23,34 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    "масқаралаймын",
    "ақша талап",
    "деньги или",
-   "угрожает слить"
+   "угрожает слить",
+   "желіге салам",
+   "желіге жариялай",
+   "интернетке салам",
+   "видеоңды салам",
+   "инстаға салам",
+   "жария етем",
+   "жариялаймын деп",
+   "елге көрсетем",
+   "елге тарат",
+   "таратып жібер",
+   "ақша бермесең",
+   "ақша жібермесең",
+   "салып жібер",
+   "выставлю в интернет",
+   "если не перевед",
+   "разошлет",
+   "опубликую",
+   "скину всем",
+   "слив фото",
+   "скину видео",
+   "скину твои",
+   "заплатишь",
+   "выложит видео",
+   "выложить фото",
+   "таратам деп",
+   "видео арқылы ақша",
+   "видео жіберем"
   ],
   "reply": "Жеке видеоны жібермеңіз және ол адаммен жалғыз кездеспеңіз. Егер видео таратамын деп ақша, мүлік немесе мүліктік әрекет талап етсе, ҚК 194-бабының 1-бөлігін тексеру қажет. Мүліктік талап болмаса, бұл бапты бірден қолдануға негіз жеткіліксіз.",
   "steps": [
@@ -72,7 +99,24 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    "распространил",
    "слили фото",
    "слили видео",
-   "без разрешения"
+   "без разрешения",
+   "видеоны жария",
+   "видеоларымды",
+   "видеом",
+   "видеоң",
+   "видеоны салды",
+   "желісіне салды",
+   "интернетке салды",
+   "әлеуметтік желіге",
+   "жариялады",
+   "жеке видео",
+   "личное видео",
+   "моё видео",
+   "мое видео",
+   "выложили",
+   "фотоларымды",
+   "суреттерімді",
+   "рұхсатымсыз"
   ],
   "reply": "Өз бейнеңізді пайдалануға келісім мәселесі АК 145-бабында қаралады. Заңдағы ерекшеліктерді тексеру қажет. Жеке не отбасылық құпияның таралуы немесе өзге дербес деректерді заңсыз таратудан елеулі зиян келуі ҚК 147-бабының 4–5-бөліктері тұрғысынан тексерілуі мүмкін. Кез келген видеоға бұл бап автоматты түрде қолданылмайды.",
   "steps": [
@@ -113,7 +157,18 @@ const sources=[{"code": "K1400000226", "title": "Қазақстан Респуб
    "угроз",
    "угрожа",
    "запугив",
-   "боюсь за"
+   "боюсь за",
+   "қорқыту",
+   "қорықтым",
+   "хатпен қысым",
+   "қысым көрсет",
+   "үрейлен",
+   "бопсалап жатыр",
+   "угрожал",
+   "мені аңдып",
+   "хабарлама арқылы қорқ",
+   "запугивает",
+   "угроза"
   ],
   "reply": "Хабарламадағы нақты сөздер мен олардың іске асу қаупі маңызды. ҚК 115-бабында ауыр күш қолдану сияқты қатерлер қаралады. Әр дөрекі хабарлама бұл бапқа жатпайды.",
   "steps": [
@@ -576,7 +631,7 @@ function anchor(el,item){if(!/^https:\/\/(?:old\.adilet\.zan\.kz|adilet\.zan\.kz
 function openLibrary(){dialog('Заң базасы');put(content,'p','43 құжат · 9 677 бап пен тармақ. Дерек күні 17.12.2026. Жеке сот шешімдері мен тарихи редакциялар кірмейді.');let form=put(content,'form',''),q=put(form,'input','');q.placeholder='Мысалы, ҚК 188-бап немесе жалақы';q.maxLength=140;q.required=true;let b=put(form,'button','Бапты іздеу');let out=put(content,'div','')
  function list(){out.replaceChildren();for(let d of sources.filter(d=>(d.act+d.title).toLowerCase().includes(q.value.toLowerCase())))anchor(out,{label:d.title+' ('+d.count+')',url:d.url})}
  q.oninput=list;list();form.onsubmit=async e=>{e.preventDefault();out.replaceChildren();b.disabled=true;b.textContent='Іздеп жатырмын…';try{let data=await api({mode:'lookup',text:q.value});if(!data.sources?.length){put(out,'p','Сәйкестік табылмады. Кодекс атауын және бапты бірге көрсетіңіз.');return}out.replaceChildren();data.sources.forEach((ref,i)=>{anchor(out,ref);put(out,'p',data.excerpts[i]+(data.excerpts[i].length===480?'…':''))})}catch{list();put(out,'p','Іздеу уақытша қолжетімсіз. Ресми мәтінді ашыңыз.')}finally{b.disabled=false;b.textContent='Бапты іздеу'}}}
-function route(q){let best=null,max=0;for(let d of routes){let score=d.keywords.reduce((n,k)=>n+(q.toLowerCase().includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
+function route(q){if(/видео|сурет|фото|бейне|чат|жазба/i.test(q)&&/бермесең|төлемесең|жібермесең|ақша сұра|жариялай|таратам|таратпақ|требуе|опублику|вылож|разошл|перевед|заплат/i.test(q))return routes.find(r=>r.id==='blackmail');let best=null,max=0;for(let d of routes){let score=d.keywords.reduce((n,k)=>n+(q.toLowerCase().includes(k.toLowerCase())?Math.min(k.length,14):0),0);if(d.id==='blackmail'&&score)return d;if(d.id==='safety'&&score&&!best)return d;if(score>max){best=d;max=score}}return best}
 function showRefs(el,refs,title){if(!refs?.length)return;let d=put(el,'details','');put(d,'summary',title);refs.forEach(r=>anchor(d,r))}
 function local(el,r,reason,refs){put(el,'div',reason,'note');if(!r){put(el,'p','Оқиғаңызды автоматты түрде талдау мүмкін болмады. Тақырыпқа жақын үлгіні таңдаңыз немесе ресми бапты іздеңіз.');showRefs(el,refs,'Іздеуден табылған баптар');btn(el,'Бапты іздеу',openLibrary,'book');routes.forEach(t=>btn(el,t.title,()=>{el.replaceChildren();local(el,t,'Дайын түсіндірме')}));return ''}
  put(el,'article',r.reply);let ol=put(el,'ol','');r.steps.forEach(s=>put(ol,'li',s));put(el,'h3','Қайда жүгінуге болады?');put(el,'p',r.where);put(el,'h3',r.ask);showRefs(el,r.refs,'Ресми дереккөздер');btn(el,'Өтініш үлгісін ашу',()=>edit(r.draft,r),'file');return r.reply+' '+r.ask}
