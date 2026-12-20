@@ -48,3 +48,31 @@ button{transition:background-color .18s,color .18s,transform .18s,filter .18s}
 .warning:empty{display:none}
 #content .quick button,#content .attachRow button{background:var(--soft)}
 @media(max-width:520px){.pair{grid-template-columns:1fr;gap:0}#content .quick button{padding:12px 5px;flex-direction:column;font-size:14px}#content .tabs button{font-size:14px}.application .sheet img{width:74px;height:74px}#content .sheet button{padding:7px 8px}.dtop{font-size:17px}}
+
+.privacyBox{display:flex;align-items:flex-start;gap:10px;background:var(--soft);padding:12px 14px;border-radius:14px;margin:4px 0 10px;color:var(--fg);font:14px/1.5 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+.privacyBox i{width:19px;min-width:19px;color:var(--a);margin-top:2px}
+.privacyBox i svg{display:block;width:100%;height:auto}
+.privacyBox strong{color:var(--a)}
+.privacyBox>div>div{font-size:13px;color:var(--muted);margin-top:3px}
+.privacyBox details{display:inline;margin:0}
+.privacyBox details[open]{display:block;margin-top:6px}
+.privacyBox summary{display:inline;color:var(--a);font-weight:600;text-decoration:underline;cursor:pointer}
+.privacyBox a{display:block;color:var(--a);margin-top:6px}
+.privacyBox summary::-webkit-details-marker{display:none}
+.areaBadge{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;color:var(--a);margin:12px 0}
+.areaBadge span{color:var(--muted);font-size:14px}
+.areaBadge strong{font-size:16px;line-height:1.4}
+.msg .areaBadge{border-left:3px solid var(--a);padding-left:12px}
+.msg .caseActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.msg .caseActions button{margin:0;min-height:46px}
+.msg .caseActions button.fillCase{background:var(--a);color:var(--paper);padding-inline:22px;font-size:16px}
+.msg .explanation{border-left:2px solid var(--line);padding:4px 0 4px 15px}
+.formGuide{font-size:15px;line-height:1.5;margin-bottom:16px}
+.formGuide .areaBadge{margin-top:0}
+.formGuide .guideLabel{font-size:14px;color:var(--muted)}
+.formGuide .shortRefs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.formGuide .shortRefs a{background:var(--soft);text-decoration:none;line-height:1.4;border-radius:9px;margin:0;padding:7px 10px;font-weight:600;font-size:14px}
+.formGuide .shortRefs a:hover{text-decoration:underline}
+.formGuide .stepsTip{font-size:14px;color:var(--muted);margin:10px 0}
+.formGuide .stepsTip strong{display:block;font-size:15px;color:var(--fg);margin-bottom:3px}
+@media(max-width:570px){.privacyBox{font-size:13px;padding:10px;gap:6px;line-height:1.4}.privacyBox>div>div{font-size:12px}.privacyBox i{width:16px;min-width:16px}.msg .caseActions button{flex:1 0 100%;max-width:100%}.areaBadge{gap:4px 8px}}
